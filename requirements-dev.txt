@@ -1,0 +1,5 @@
+-r requirements.txt
+scikit-learn>=1.4,<1.14
+pytest>=8
+# only needed for: python ml/dataset.py --public-merchants
+datasets>=2.18
