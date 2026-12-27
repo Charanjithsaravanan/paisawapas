@@ -9,6 +9,7 @@ Indian bank statement formats. They are not real transactions.
 import argparse
 import csv
 import random
+import re
 from pathlib import Path
 
 PUBLIC_DATASET = "mitulshah/transaction-categorization"  # MIT licence
@@ -38,6 +39,10 @@ TEMPLATES = {
         "UPI/{rrn}/{note}/{pvpa}/{bank}",
         "TO TRANSFER-UPI/DR/{rrn}/{name}/{code}/{pvpa}/{note}",
         "MMT UPI {pvpa} {rrn} {name}",
+        "UPI TRANSFER P2A REF {rrn} TO {name} {bank}",
+        "UPI DEBIT PERSON {rrn} {name} {pvpa}",
+        "UPI SEND {rrn} {name} {code}",
+        "UPI P2P/{bank}/{rrn}/{name}",
         "UPI OUT/{rrn}/{pvpa}",
         "UPI:{rrn}:{name}:{pvpa}",
     ],
@@ -48,6 +53,10 @@ TEMPLATES = {
         "UPI/{rrn}/{note}/{mvpa}/{bank}",
         "TO TRANSFER-UPI/DR/{rrn}/{merchant}/{code}/{mvpa}/{note}",
         "MMT UPI {mvpa} {rrn} {merchant}",
+        "UPI SHOP PAY {rrn} {merchant} {mvpa}",
+        "SHOP PAYMENT VIA UPI REF {rrn} {merchant} {bank}",
+        "UPI MERCHANT DEBIT {merchant} REF {rrn}",
+        "UPI COLLECT PAY {rrn} TO {merchant} {mvpa}",
         "UPI OUT/{rrn}/{mvpa}",
         "UPI:{rrn}:{merchant}:{mvpa}",
     ],
@@ -57,6 +66,9 @@ TEMPLATES = {
         "MMT/IMPS/{rrn}/{note}/{name}/{code}",
         "IMPS/P2A/{rrn}/{name}/{bank}",
         "TO TRANSFER-INB IMPS/{rrn}/{code}-XX{last4}-{name}/{note}",
+        "IMPS TRANSFER REF {rrn} TO {name} {bank}",
+        "IMPS DR/{rrn}/{name}/{bank}",
+        "INWARD IMPS DEBIT {rrn} {name}",
         "IMPS OUTWARD {rrn} {name}",
         "FT IMPS {name} {rrn}",
     ],
@@ -67,6 +79,9 @@ TEMPLATES = {
         "ATM/CASH WDL/{rrn}/{place}",
         "ATM-NFS/CASH WITHDRAWAL/{atm}/{place}",
         "CASH WITHDRAWAL AT ATM {atm} {place}",
+        "NFS ATM WITHDRAWAL {atm} {place}",
+        "ATM DEBIT {atm} {place} {date}",
+        "CASH WDL ATM REF {rrn} {place}",
         "NFS/{atm}/CASH WDL/{place}",
         "ATM CASH-{atm}-{place}-{date}",
     ],
@@ -81,6 +96,22 @@ TEMPLATES = {
         "ATW REVERSAL-{bin}XXXXXX{last4}-{atm}",
         "ATM WDL REV {rrn}",
         "REVERSAL OF FAILED TXN {rrn}",
+        "UPI RVSL REF {rrn} CREDIT",
+        "UPI FAILED REF {rrn} AMOUNT RETURNED",
+        "IMPS TIMEOUT REF {rrn} FUNDS RETURNED",
+        "BANK CREDITED FAILED PAYMENT REF {rrn}",
+        "UPI TXN REF {rrn} CREDITED BACK",
+        "REVERSAL REF {rrn} AMOUNT CREDITED",
+        "PAYMENT REVERSED REF {rrn} BANK CREDIT",
+        "UPI CREDIT RETURN RVSL CODE {rrn}",
+        "BANK UPI RVSL ADVICE REF {rrn}",
+        "REVERSAL CREDIT FOR UPI TRANSACTION {rrn}",
+        "FAILED PAYMENT RETURNED; BANK REF {rrn}",
+        # These validation families are never used for fitting.
+        "IMPS TIMEOUT RETURNED REF {rrn}",
+        "FAILED UPI TRANSACTION AMOUNT RETURNED {rrn}",
+        # Final test keeps the two original held-out formats. The training set
+        # includes RVSL in a different structure to test abbreviation transfer.
         "{rrn} TXN REVERSED UPI",
         "RVSL/UPI/{rrn}",
     ],
@@ -96,6 +127,14 @@ TEMPLATES = {
         "CASH DEPOSIT SELF {place}",
         "CHQ PAID-{rrn}-{name}",
         "EMI {rrn} {merchant}",
+        # These mention refund/failure but describe a request or pending state,
+        # not a completed return of funds. They are hard negative examples.
+        "UPI REFUND REQUEST PENDING {rrn}",
+        "FAILED UPI COMPLAINT OPENED {rrn}",
+        "REVERSAL REQUEST NOT PROCESSED {rrn}",
+        "REFUND INITIATED; CREDIT PENDING {rrn}",
+        "UPI PAYMENT STATUS PENDING {rrn}",
+        "REFUND APPROVAL WAITING FOR BANK {rrn}",
         "NACH/DR/{merchant}/{rrn}",
         "MIN BAL CHARGES {date}",
     ],
@@ -143,9 +182,27 @@ def public_merchants(limit=300, scan=200_000):
 
 def write(path, rows):
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["narration", "label"])
         writer.writerows(rows)
+
+
+def template_signature(template):
+    """Normalize separators and fields to catch format-family overlap."""
+    value = re.sub(r"\{([^}]+)\}", lambda match: f" field_{match.group(1).lower()} ",
+                   template.lower())
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", value).split())
+
+
+def partition_templates(templates):
+    """Reserve two families each for validation and final test."""
+    if len(templates) < 6:
+        raise ValueError("Each label needs at least six distinct template families")
+    train, validation, test = templates[:-4], templates[-4:-2], templates[-2:]
+    signatures = [set(map(template_signature, group)) for group in (train, validation, test)]
+    if signatures[0] & signatures[1] or signatures[0] & signatures[2] or signatures[1] & signatures[2]:
+        raise ValueError("Template families overlap between data splits")
+    return train, validation, test
 
 
 def build(out=None, use_public=False, seed=7):
@@ -156,22 +213,25 @@ def build(out=None, use_public=False, seed=7):
         print(f"added {len(extra)} merchant strings from {PUBLIC_DATASET}")
         merchants += extra
 
-    train, seen, unseen = [], [], []
+    train, seen, validation, unseen = [], [], [], []
     for label, templates in TEMPLATES.items():
-        known, held_out = templates[:-2], templates[-2:]
-        for _ in range(700):
+        known, held_out, final = partition_templates(templates)
+        for _ in range(900):
             train.append((fill(rng.choice(known), rng, NAMES, merchants), label))
         for _ in range(100):
             seen.append((fill(rng.choice(known), rng, TEST_NAMES, TEST_MERCHANTS), label))
-            unseen.append((fill(rng.choice(held_out), rng, TEST_NAMES, TEST_MERCHANTS), label))
+            validation.append((fill(rng.choice(held_out), rng, TEST_NAMES, TEST_MERCHANTS), label))
+            unseen.append((fill(rng.choice(final), rng, TEST_NAMES, TEST_MERCHANTS), label))
     rng.shuffle(train)
 
     out = Path(out or Path(__file__).parent / "data")
     out.mkdir(exist_ok=True)
     write(out / "train.csv", train)
     write(out / "test_seen_formats.csv", seen)
+    write(out / "validation_formats.csv", validation)
     write(out / "test_unseen_formats.csv", unseen)
-    print(f"train={len(train)} seen_test={len(seen)} unseen_test={len(unseen)} -> {out}/")
+    print(f"train={len(train)} seen_test={len(seen)} validation={len(validation)} "
+          f"final_test={len(unseen)} -> {out}/")
 
 
 if __name__ == "__main__":

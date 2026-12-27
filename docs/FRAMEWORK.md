@@ -1,114 +1,91 @@
-# PaisaWapas: framework and innovation
+# PaisaWapas: framework and demo
 
-**Pitch:** Upload your bank statement. PaisaWapas finds failed payments that were
-refunded late, shows what the bank still owes, and helps you claim it.
+**Pitch:** Upload a statement. PaisaWapas suggests transaction pairs, shows its
+evidence and uncertainty, and provides a possible compensation estimate only
+after the user confirms the incident. It does not prove failure or file claims.
 
-## The problem
-
-RBI sets a deadline for returning money from failed payments, with Rs 100 per day
-of compensation after it. Banks are meant to pay this without being asked. Someone
-still has to check that they did, one transaction at a time.
-
-## What is new here
-
-| Idea | What the judge sees |
-|---|---|
-| Audit, not complaint form | It searches the whole statement; you don't need to know which payment to check |
-| Every rupee is provable | Each case shows both statement lines, the deadline, the arithmetic and the rule |
-| Agent with guardrails | The LLM picks the next step; code can refuse it; it never sees names or references |
-| Own model that admits doubt | Below 70% confidence it asks the user |
-| Escalation clock | Knows when the Ombudsman route opens and when it closes |
-
-Say "we didn't find a tool that does this in a quick search", not "first ever".
-
-## Architecture
+## How it works
 
 ```mermaid
 flowchart LR
   A[CSV / XLSX] --> B[statement.py]
-  B --> C[matcher.py]
-  M[model.json] --> C
-  C --> D[rules.py]
-  D --> E[agent.py]
-  L[LLM, optional] <--> E
-  E --> F[Web page]
-  F -->|your answers| D
-  F --> G[drafts.py: letter, evidence, reminder]
+  B --> C[matcher.py: candidate + evidence]
+  M[model.json: category suggestion] --> C
+  C --> D[User confirms incident + domestic scope]
+  D --> E[rules.py: source-linked deterministic estimate]
+  E --> F[Editable draft]
+  L[Optional LLM: minimal summary] <--> G[agent.py]
 ```
 
-The server is stateless. Cases are saved in the user's browser.
+The app stores cases in browser local storage, which is not encrypted by the app.
+It does not intentionally retain uploads after a request; multipart parsing may
+use temporary storage, so verify cleanup in the actual runtime. It has no
+authentication, authorization, or rate limiting; the included cloud blueprint
+is not safe for public use.
 
-## Agent
+## Guardrails and rules
 
-1. Reads the masked case list: type, state, days late.
-2. Chooses tools: `ask_user`, `prepare_draft`, `set_reminder`, `finish`.
-3. Each tool checks the rules and refuses what is not allowed.
-4. Anything the LLM missed is added by a fixed plan.
-5. With no key, or if the API fails, the fixed plan runs and the screen says so.
+- Narration classification suggests a payment type only. It never declares
+  success/failure or selects a legal incident scenario.
+- Reference, amount, date, and reversal wording are shown as matching evidence.
+  Weak amount-only matches require user verification. Partial/ambiguous returns
+  do not proceed to a compensation estimate.
+- Each supported incident is versioned and source-linked in
+  [RBI_RULES.md](RBI_RULES.md). Unknown scenarios require manual review.
+- Ombudsman timing checks require bank-receipt evidence and a verified applicable
+  response period. The result is preliminary and does not check all exclusions.
+- Complaint drafts are editable. The user reviews and files them independently.
 
 ## AI and data
 
-**Model:** character 3-5 grams with logistic regression, 6 classes. It fits this job:
-the text is short, it trains in seconds without a GPU, the file is 128 KB and it
-runs inside the app. A fine-tuned LLM would be slower and harder to explain.
+The model is a pure-Python character n-gram logistic regression model. The 5,400
+training rows, 600 validation rows, 600 seen-format diagnostics, and 600 unseen-
+template final test rows are synthetic. The current final synthetic test scored
+99.83% accuracy and macro F1; reversal precision/recall/F1 were 1.000/1.000/1.000.
+There was one merchant-to-person-transfer confusion. The split holds out template
+families, but not banks, customers, or time. There are no real labeled examples,
+so real-world reversal performance is `INSUFFICIENT DATA`.
 
-| Data | Use | Why |
-|---|---|---|
-| Generated narrations (`ml/dataset.py`), 4,200 rows | training | no public labelled set with reversals was found |
-| [mitulshah/transaction-categorization](https://huggingface.co/datasets/mitulshah/transaction-categorization), MIT | optional merchant names | wider variety of shop text; not in the shipped model |
-| Your own hand-checked lines (`ml/label_real.py`) | testing only | the only honest measure of real accuracy |
-| [AgamiAI/Indian-Bank-Statements](https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements), Apache 2.0 | parser testing, if you like | synthetic statement layouts; no labels for our classes |
+Public data review is in `ml/data/dataset_manifest.json`: the MIT
+`mitulshah/transaction-categorization` dataset is merchant/category text without
+failed-payment outcomes; Apache-2.0 AgamiAI Indian statements are synthetic
+business layouts useful only for parser fixtures; and Apache-2.0 NPCI NeMo Gym
+examples are synthetic support tasks. None was downloaded or integrated.
 
-**Results on generated data:** 100% on formats seen in training and 92.5% on
-held-out formats. On held-out reversal wording it missed 45%, so reversals are
-matched by reference number and amount, not by the model. Real accuracy is not
-yet measured.
+The local worksheet command is:
 
-## Rules implemented
+```bash
+.venv/bin/python ml/label_real.py /path/to/statement.csv --consent-confirmed
+```
 
-| Payment | Deadline | 
-|---|---|
-| UPI to a person, IMPS | T+1 |
-| UPI to a shop, ATM without cash | T+5 |
-| Type not known | T+5, so nothing is over-claimed |
+It creates a private, minimized review file; no raw statement is copied. The
+redaction is heuristic, and dates and amounts remain sensitive. The evaluation
+command requires independently verified labels and never trains a model:
 
-Ombudsman: after 30 days without a resolution, or after an unsatisfactory reply,
-and within the 90-day filing window.
+```bash
+.venv/bin/python ml/evaluate.py private/real_labeled.csv
+```
 
-Sources:
-- [RBI Digital Payments - Customer Protection Directions, 2026](https://rbi.org.in/scripts/BS_ViewMasDirections.aspx?id=13807)
-- [RBI turnaround time circular, 2019](https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=11693)
-- [RBI Ombudsman Scheme 2026 FAQ](https://www.rbi.org.in/scripts/FS_FAQs.aspx?Id=153)
+## Three-minute demo
 
-## Privacy
+1. **0:00** Explain that a statement can suggest a debit/credit pair but cannot
+   prove that a payment failed.
+2. **0:20** Click *Try sample statement* and show accepted, ignored, and review
+   rows plus candidate match evidence.
+3. **0:50** Open a case and distinguish payment-type suggestion from the verified
+   incident selector and domestic-scope checkbox.
+4. **1:20** Show why unknown or partial cases have no estimate.
+5. **1:50** Show the RBI rule ID/source and editable complaint draft.
+6. **2:20** Show synthetic-only model metrics and the private-labeling workflow.
+7. **2:45** State that real-data validation and public deployment are blocked by
+   missing verified data and missing cloud access controls.
 
-Uploads are limited to 2 MB and are not saved. The LLM gets no names, narrations or
-references. "Delete my data" clears the browser. Statement text is escaped on screen.
+## Current limits
 
-## Judging criteria
-
-| Criterion | What to show |
-|---|---|
-| Idea, development, feasibility (40%) | audit idea, tests passing, rules with sources |
-| UI/UX (25%) | big rupee total, timeline bar, phone layout |
-| Deployment (15%) | live link that works |
-| Presentation (10%) | the script below |
-
-## 3-minute demo
-
-1. **0:00** "If your refund was late, your bank may owe you money. Did you check?"
-2. **0:20** Click *Try sample statement*. Five pairs found; nothing claimed yet.
-3. **0:45** Confirm four. For Amazon say "No, I returned it". Total: Rs 800.
-4. **1:20** Show the agent steps and the timeline on the Rs 2,000 rent payment.
-5. **1:50** Write complaint, switch to Tamil, show the evidence sheet.
-6. **2:20** Show the architecture, the model's limits and the guardrails.
-7. **2:45** Close on the rupee total.
-
-## Limits
-
-- A statement cannot prove a payment failed, so the user confirms.
-- Money never refunded must be added by hand.
-- CSV and XLSX only; no PDF yet.
-- Compensation already received is typed in by the user.
-- Drafts are not filed automatically and are not legal advice.
-- The LLM endpoint has no rate limit; add one before wide public use.
+- Only CSV and XLSX; no PDF or screenshot extraction.
+- Supported payment rules cover six explicit incident scenarios, not all payment
+  systems or all table entries. See the source register for exclusions.
+- A statement reversal date may differ from RBI's defined funds-receipt date.
+- Browser local storage is not encrypted. No authentication/rate limiting exists.
+- No consented real data, independent security assessment, or dependency audit.
+- No public deployment has been performed.

@@ -32,6 +32,8 @@ h2 { font-size: 1rem; margin: 0 0 8px; }
 form label { display: block; margin: 8px 0; font-size: .9rem; }
 input, select, textarea { display: block; width: 100%; font: inherit; padding: 8px;
                           border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.check { display: flex !important; align-items: center; gap: 8px; }
+.check input { display: inline-block; width: 18px; height: 18px; flex: 0 0 18px; margin: 0; }
 .case-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
 .case-amount { font: 700 1.5rem Georgia, serif; margin: 0; }
 .narration { font: .8rem/1.4 ui-monospace, monospace; color: var(--muted);

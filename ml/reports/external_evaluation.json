@@ -1,0 +1,2964 @@
+{
+  "generated_utc": "2026-12-27T04:59:48.896458+00:00",
+  "baseline_model_version": "synthetic-v2-retrospective-2026-12-27",
+  "external_training_rows_added": 2917,
+  "tarizvi_training_kind_distribution": {
+    "charges": 209,
+    "upi_merchant": 1147,
+    "upi_p2p_dr": 384,
+    "chq_paid": 95,
+    "tds": 52,
+    "nach": 389,
+    "neft_tax": 102,
+    "atm": 261,
+    "neft_dr": 95,
+    "imps_dr": 138,
+    "rtgs_dr": 45
+  },
+  "threshold": 0.4,
+  "candidate_status": "evaluation only; not promoted",
+  "split_policy": "TARizvi train only used for fitting; val, test_id, test_ood remain separate",
+  "reversal_note": "TARizvi has no verified failed-payment/reversal pair labels; reversal performance cannot be assessed externally",
+  "experiments": [
+    {
+      "name": "test_seen_formats.csv:baseline",
+      "rows": 600,
+      "accuracy": 0.9983333333333333,
+      "macro_precision": 0.9983498349834984,
+      "macro_recall": 0.9983333333333334,
+      "macro_f1": 0.998333291665625,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "imps": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "reversal": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "upi_merchant": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 0.99,
+          "f1": 0.9949748743718593
+        },
+        "upi_p2p": {
+          "support": 100,
+          "precision": 0.9900990099009901,
+          "recall": 1.0,
+          "f1": 0.9950248756218906
+        }
+      },
+      "unsure_rate": 0.0,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          99,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "test_seen_formats.csv:line-111",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        }
+      ],
+      "reversal_specific_performance": "reported per class",
+      "experiment": "baseline"
+    },
+    {
+      "name": "test_seen_formats.csv:baseline_plus_tarizvi",
+      "rows": 600,
+      "accuracy": 1.0,
+      "macro_precision": 1.0,
+      "macro_recall": 1.0,
+      "macro_f1": 1.0,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "imps": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "reversal": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "upi_merchant": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "upi_p2p": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      },
+      "unsure_rate": 0.0,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          100,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [],
+      "reversal_specific_performance": "reported per class",
+      "experiment": "baseline_plus_tarizvi"
+    },
+    {
+      "name": "test_unseen_formats.csv:baseline",
+      "rows": 600,
+      "accuracy": 0.9983333333333333,
+      "macro_precision": 0.9983498349834984,
+      "macro_recall": 0.9983333333333334,
+      "macro_f1": 0.998333291665625,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "imps": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "reversal": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "upi_merchant": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 0.99,
+          "f1": 0.9949748743718593
+        },
+        "upi_p2p": {
+          "support": 100,
+          "precision": 0.9900990099009901,
+          "recall": 1.0,
+          "f1": 0.9950248756218906
+        }
+      },
+      "unsure_rate": 0.0,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          100,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          99,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "test_unseen_formats.csv:line-113",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        }
+      ],
+      "reversal_specific_performance": "reported per class",
+      "experiment": "baseline"
+    },
+    {
+      "name": "test_unseen_formats.csv:baseline_plus_tarizvi",
+      "rows": 600,
+      "accuracy": 0.9516666666666667,
+      "macro_precision": 0.9612989552776492,
+      "macro_recall": 0.9516666666666667,
+      "macro_f1": 0.9508309840600995,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "imps": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 0.73,
+          "f1": 0.8439306358381503
+        },
+        "other": {
+          "support": 100,
+          "precision": 0.7874015748031497,
+          "recall": 1.0,
+          "f1": 0.8810572687224669
+        },
+        "reversal": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "upi_merchant": {
+          "support": 100,
+          "precision": 1.0,
+          "recall": 0.98,
+          "f1": 0.98989898989899
+        },
+        "upi_p2p": {
+          "support": 100,
+          "precision": 0.9803921568627451,
+          "recall": 1.0,
+          "f1": 0.9900990099009901
+        }
+      },
+      "unsure_rate": 0.0,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          100,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          73,
+          27,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          100,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          100,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          98,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          100,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "test_unseen_formats.csv:line-160",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-199",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-203",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-206",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-208",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-210",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-213",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-214",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-226",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-227",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-228",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-233",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-240",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-241",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-251",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-255",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-258",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-261",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-263",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-269",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-274",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-275",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-284",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-288",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-290",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-295",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-297",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-300",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_unseen_formats.csv:line-301",
+          "true_label": "imps",
+          "predicted_label": "other"
+        }
+      ],
+      "reversal_specific_performance": "reported per class",
+      "experiment": "baseline_plus_tarizvi"
+    },
+    {
+      "name": "TARizvi:val:baseline",
+      "rows": 173,
+      "accuracy": 0.6936416184971098,
+      "macro_precision": 0.7816831281726918,
+      "macro_recall": 0.7193900721703925,
+      "macro_f1": 0.7271014597485186,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 23,
+          "precision": 1.0,
+          "recall": 0.9130434782608695,
+          "f1": 0.9545454545454546
+        },
+        "imps": {
+          "support": 8,
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1": 0.8235294117647058
+        },
+        "other": {
+          "support": 57,
+          "precision": 0.6923076923076923,
+          "recall": 0.9473684210526315,
+          "f1": 0.8
+        },
+        "reversal": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "upi_merchant": {
+          "support": 65,
+          "precision": 0.967741935483871,
+          "recall": 0.46153846153846156,
+          "f1": 0.625
+        },
+        "upi_p2p": {
+          "support": 20,
+          "precision": 0.47058823529411764,
+          "recall": 0.4,
+          "f1": 0.43243243243243246
+        }
+      },
+      "unsure_rate": 0.06936416184971098,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          21,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          7,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          54,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          15,
+          1,
+          30,
+          8,
+          11
+        ],
+        [
+          0,
+          0,
+          6,
+          4,
+          1,
+          8,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "val-00005",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00008",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00009",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00019",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00022",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00024",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00034",
+          "true_label": "upi_merchant",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "val-00037",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00038",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00047",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00052",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00053",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00058",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00060",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00063",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00074",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00076",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00090",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00094",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00102",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00106",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00113",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "val-00115",
+          "true_label": "upi_p2p",
+          "predicted_label": "upi_merchant"
+        },
+        {
+          "record_id": "val-00118",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00124",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00125",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00126",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "val-00130",
+          "true_label": "other",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00138",
+          "true_label": "other",
+          "predicted_label": "imps"
+        },
+        {
+          "record_id": "val-00139",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00147",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00159",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00173",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00174",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00178",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00180",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00190",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00192",
+          "true_label": "upi_p2p",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00193",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00199",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00203",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00206",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00209",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00211",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00230",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "val-00264",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00270",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00275",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "val-00284",
+          "true_label": "other",
+          "predicted_label": "imps"
+        },
+        {
+          "record_id": "val-00285",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "val-00287",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "val-00289",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "val-00299",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        }
+      ],
+      "reversal_specific_performance": "not measurable: source test split has no verified reversal label",
+      "experiment": "baseline",
+      "source_kinds": {
+        "upi_merchant": 65,
+        "nach": 26,
+        "charges": 8,
+        "imps_dr": 8,
+        "upi_p2p_dr": 20,
+        "atm": 23,
+        "neft_tax": 7,
+        "neft_dr": 8,
+        "chq_paid": 6,
+        "tds": 1,
+        "rtgs_dr": 1
+      }
+    },
+    {
+      "name": "TARizvi:val:baseline_plus_tarizvi",
+      "rows": 173,
+      "accuracy": 0.9884393063583815,
+      "macro_precision": 0.9940298507462686,
+      "macro_recall": 0.9800000000000001,
+      "macro_f1": 0.9864433811802232,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 23,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "imps": {
+          "support": 8,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "support": 57,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "reversal": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "upi_merchant": {
+          "support": 65,
+          "precision": 0.9701492537313433,
+          "recall": 1.0,
+          "f1": 0.9848484848484849
+        },
+        "upi_p2p": {
+          "support": 20,
+          "precision": 1.0,
+          "recall": 0.9,
+          "f1": 0.9473684210526315
+        }
+      },
+      "unsure_rate": 0.0,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          23,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          57,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          65,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          2,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "val-00102",
+          "true_label": "upi_p2p",
+          "predicted_label": "upi_merchant"
+        },
+        {
+          "record_id": "val-00161",
+          "true_label": "upi_p2p",
+          "predicted_label": "upi_merchant"
+        }
+      ],
+      "reversal_specific_performance": "not measurable: source test split has no verified reversal label",
+      "experiment": "baseline_plus_tarizvi",
+      "source_kinds": {
+        "upi_merchant": 65,
+        "nach": 26,
+        "charges": 8,
+        "imps_dr": 8,
+        "upi_p2p_dr": 20,
+        "atm": 23,
+        "neft_tax": 7,
+        "neft_dr": 8,
+        "chq_paid": 6,
+        "tds": 1,
+        "rtgs_dr": 1
+      }
+    },
+    {
+      "name": "TARizvi:test_id:baseline",
+      "rows": 284,
+      "accuracy": 0.6514084507042254,
+      "macro_precision": 0.7934165598218503,
+      "macro_recall": 0.7045162506036389,
+      "macro_f1": 0.7082669823849251,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 33,
+          "precision": 0.9655172413793104,
+          "recall": 0.8484848484848485,
+          "f1": 0.9032258064516129
+        },
+        "imps": {
+          "support": 14,
+          "precision": 0.8571428571428571,
+          "recall": 0.8571428571428571,
+          "f1": 0.8571428571428571
+        },
+        "other": {
+          "support": 95,
+          "precision": 0.6301369863013698,
+          "recall": 0.968421052631579,
+          "f1": 0.7634854771784232
+        },
+        "reversal": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "upi_merchant": {
+          "support": 106,
+          "precision": 0.9714285714285714,
+          "recall": 0.32075471698113206,
+          "f1": 0.48226950354609927
+        },
+        "upi_p2p": {
+          "support": 36,
+          "precision": 0.5428571428571428,
+          "recall": 0.5277777777777778,
+          "f1": 0.5352112676056338
+        }
+      },
+      "unsure_rate": 0.07394366197183098,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          28,
+          0,
+          5,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          12,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          92,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          37,
+          0,
+          34,
+          16,
+          19
+        ],
+        [
+          0,
+          0,
+          10,
+          4,
+          1,
+          19,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "test_id-00003",
+          "true_label": "upi_p2p",
+          "predicted_label": "upi_merchant"
+        },
+        {
+          "record_id": "test_id-00010",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00012",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00017",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00019",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00021",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00027",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00028",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00029",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00031",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00035",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00036",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00041",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00044",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00045",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00046",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00050",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00053",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00057",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00066",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00069",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00076",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00077",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00078",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00084",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00087",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00089",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00093",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00096",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00099",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00104",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00121",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_id-00126",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00129",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00131",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00140",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00141",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00145",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00148",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00151",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00152",
+          "true_label": "other",
+          "predicted_label": "imps"
+        },
+        {
+          "record_id": "test_id-00155",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00158",
+          "true_label": "other",
+          "predicted_label": "imps"
+        },
+        {
+          "record_id": "test_id-00162",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00175",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_id-00192",
+          "true_label": "other",
+          "predicted_label": "atm"
+        },
+        {
+          "record_id": "test_id-00198",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00210",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00216",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00219",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00221",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00223",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00229",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00233",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00238",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00240",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00241",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00247",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00258",
+          "true_label": "upi_p2p",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00259",
+          "true_label": "upi_p2p",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00261",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00267",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00276",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00284",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_id-00291",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00298",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00299",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00310",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00314",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00323",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00328",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00340",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00344",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00350",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00356",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00359",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00377",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00387",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00389",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00390",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00398",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00402",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00414",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00418",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00422",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00424",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00426",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00436",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00437",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_id-00443",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00449",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00454",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_id-00458",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00460",
+          "true_label": "imps",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00463",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_id-00469",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00471",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00479",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_id-00489",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        }
+      ],
+      "reversal_specific_performance": "not measurable: source test split has no verified reversal label",
+      "experiment": "baseline",
+      "source_kinds": {
+        "imps_dr": 14,
+        "charges": 20,
+        "upi_p2p_dr": 36,
+        "upi_merchant": 106,
+        "neft_tax": 11,
+        "nach": 30,
+        "atm": 33,
+        "rtgs_dr": 8,
+        "neft_dr": 10,
+        "chq_paid": 11,
+        "tds": 5
+      }
+    },
+    {
+      "name": "TARizvi:test_id:baseline_plus_tarizvi",
+      "rows": 284,
+      "accuracy": 0.9894366197183099,
+      "macro_precision": 0.9944954128440366,
+      "macro_recall": 0.9833333333333334,
+      "macro_f1": 0.9885136501516684,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 33,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "imps": {
+          "support": 14,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "support": 95,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "reversal": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "upi_merchant": {
+          "support": 106,
+          "precision": 0.9724770642201835,
+          "recall": 1.0,
+          "f1": 0.986046511627907
+        },
+        "upi_p2p": {
+          "support": 36,
+          "precision": 1.0,
+          "recall": 0.9166666666666666,
+          "f1": 0.9565217391304348
+        }
+      },
+      "unsure_rate": 0.0,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          33,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          14,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          95,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          106,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          3,
+          33,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "test_id-00035",
+          "true_label": "upi_p2p",
+          "predicted_label": "upi_merchant"
+        },
+        {
+          "record_id": "test_id-00414",
+          "true_label": "upi_p2p",
+          "predicted_label": "upi_merchant"
+        },
+        {
+          "record_id": "test_id-00443",
+          "true_label": "upi_p2p",
+          "predicted_label": "upi_merchant"
+        }
+      ],
+      "reversal_specific_performance": "not measurable: source test split has no verified reversal label",
+      "experiment": "baseline_plus_tarizvi",
+      "source_kinds": {
+        "imps_dr": 14,
+        "charges": 20,
+        "upi_p2p_dr": 36,
+        "upi_merchant": 106,
+        "neft_tax": 11,
+        "nach": 30,
+        "atm": 33,
+        "rtgs_dr": 8,
+        "neft_dr": 10,
+        "chq_paid": 11,
+        "tds": 5
+      }
+    },
+    {
+      "name": "TARizvi:test_ood:baseline",
+      "rows": 299,
+      "accuracy": 0.6120401337792643,
+      "macro_precision": 0.7971683032655857,
+      "macro_recall": 0.6350084404622776,
+      "macro_f1": 0.6004569200261757,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 17,
+          "precision": 1.0,
+          "recall": 0.11764705882352941,
+          "f1": 0.21052631578947367
+        },
+        "imps": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "support": 102,
+          "precision": 0.6754966887417219,
+          "recall": 1.0,
+          "f1": 0.8063241106719368
+        },
+        "reversal": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "upi_merchant": {
+          "support": 151,
+          "precision": 1.0,
+          "recall": 0.39072847682119205,
+          "f1": 0.5619047619047619
+        },
+        "upi_p2p": {
+          "support": 27,
+          "precision": 0.3103448275862069,
+          "recall": 0.6666666666666666,
+          "f1": 0.4235294117647059
+        }
+      },
+      "unsure_rate": 0.07023411371237458,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          12,
+          3,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          102,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          32,
+          1,
+          59,
+          40,
+          19
+        ],
+        [
+          0,
+          0,
+          5,
+          2,
+          0,
+          18,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "test_ood-00000",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00009",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00011",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00014",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00018",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00019",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00020",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00021",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00022",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00030",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00032",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00038",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00039",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00041",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00045",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00052",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00055",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00062",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00063",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_ood-00064",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00068",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00071",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00076",
+          "true_label": "upi_p2p",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00084",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00086",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00090",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00094",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00099",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00105",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00109",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00114",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00117",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00122",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00126",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00127",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00128",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00138",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00142",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00144",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00145",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00153",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00159",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00160",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00163",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00172",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00174",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00178",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00179",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00180",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00183",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00185",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00190",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00201",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00208",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00211",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00213",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00218",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00221",
+          "true_label": "upi_p2p",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_ood-00222",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00223",
+          "true_label": "upi_merchant",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_ood-00240",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00254",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00269",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00271",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00274",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00275",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00277",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00286",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00291",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00293",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00297",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00305",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00309",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00315",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00317",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00318",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00324",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00325",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00333",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00335",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00339",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00342",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00349",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00353",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00364",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00366",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00381",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00387",
+          "true_label": "upi_p2p",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00390",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00397",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00401",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00402",
+          "true_label": "atm",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_ood-00407",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00408",
+          "true_label": "atm",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_ood-00417",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00423",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00424",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00429",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00431",
+          "true_label": "upi_p2p",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00437",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00444",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00447",
+          "true_label": "atm",
+          "predicted_label": "reversal"
+        },
+        {
+          "record_id": "test_ood-00448",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00452",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00460",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00463",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00464",
+          "true_label": "atm",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00473",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00477",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00478",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00479",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00486",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00487",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        },
+        {
+          "record_id": "test_ood-00488",
+          "true_label": "upi_merchant",
+          "predicted_label": "other"
+        },
+        {
+          "record_id": "test_ood-00495",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00496",
+          "true_label": "upi_merchant",
+          "predicted_label": "unsure"
+        }
+      ],
+      "reversal_specific_performance": "not measurable: source test split has no verified reversal label",
+      "experiment": "baseline",
+      "source_kinds": {
+        "upi_merchant": 151,
+        "nach": 69,
+        "rtgs_dr": 12,
+        "atm": 17,
+        "charges": 11,
+        "upi_p2p_dr": 27,
+        "neft_tax": 8,
+        "imps_dr": 2,
+        "tds": 1,
+        "neft_dr": 1
+      }
+    },
+    {
+      "name": "TARizvi:test_ood:baseline_plus_tarizvi",
+      "rows": 299,
+      "accuracy": 0.9933110367892977,
+      "macro_precision": 0.9909153952843273,
+      "macro_recall": 0.9869107908063889,
+      "macro_f1": 0.9886629687196902,
+      "metric_classes": [
+        "atm",
+        "imps",
+        "other",
+        "upi_merchant",
+        "upi_p2p"
+      ],
+      "per_class": {
+        "atm": {
+          "support": 17,
+          "precision": 1.0,
+          "recall": 0.9411764705882353,
+          "f1": 0.9696969696969697
+        },
+        "imps": {
+          "support": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "other": {
+          "support": 102,
+          "precision": 0.9902912621359223,
+          "recall": 1.0,
+          "f1": 0.9951219512195122
+        },
+        "reversal": {
+          "support": 0,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "upi_merchant": {
+          "support": 151,
+          "precision": 1.0,
+          "recall": 0.9933774834437086,
+          "f1": 0.9966777408637874
+        },
+        "upi_p2p": {
+          "support": 27,
+          "precision": 0.9642857142857143,
+          "recall": 1.0,
+          "f1": 0.9818181818181818
+        }
+      },
+      "unsure_rate": 0.0,
+      "confusion_labels": [
+        "atm",
+        "imps",
+        "other",
+        "reversal",
+        "upi_merchant",
+        "upi_p2p",
+        "unsure"
+      ],
+      "confusion_matrix": [
+        [
+          16,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          102,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          150,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          27,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "misclassified_records": [
+        {
+          "record_id": "test_ood-00086",
+          "true_label": "upi_merchant",
+          "predicted_label": "upi_p2p"
+        },
+        {
+          "record_id": "test_ood-00269",
+          "true_label": "atm",
+          "predicted_label": "other"
+        }
+      ],
+      "reversal_specific_performance": "not measurable: source test split has no verified reversal label",
+      "experiment": "baseline_plus_tarizvi",
+      "source_kinds": {
+        "upi_merchant": 151,
+        "nach": 69,
+        "rtgs_dr": 12,
+        "atm": 17,
+        "charges": 11,
+        "upi_p2p_dr": 27,
+        "neft_tax": 8,
+        "imps_dr": 2,
+        "tds": 1,
+        "neft_dr": 1
+      }
+    }
+  ],
+  "sikhonow_status_adapter_check": {
+    "rows": 3024,
+    "source_status_distribution": {
+      "SUCCESS": 2923,
+      "FAILED": 88,
+      "PENDING": 13
+    },
+    "source_token_preservation_rate": 1.0,
+    "unknown_status_rows": 0,
+    "meaning": "adapter fidelity only; statuses are synthetic and unverified, not model accuracy"
+  }
+}

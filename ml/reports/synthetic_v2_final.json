@@ -1,0 +1,68 @@
+{
+  "report_version": "paisa-evaluation-v1",
+  "model_version": "synthetic-v2-retrospective-2026-12-27",
+  "dataset_category": "synthetic",
+  "dataset_version": "synthetic-v2",
+  "method": "train on synthetic train split; select configuration and threshold on disjoint template-family validation; evaluate once on held-out template-family final split",
+  "counts": {
+    "training": 5400,
+    "validation": 600,
+    "final_test": 600,
+    "per_class_final_test": 100,
+    "real_records": 0
+  },
+  "selected_configuration": {
+    "vectorizer": "binary character count with L2 row normalization",
+    "ngrams": [2, 3, 4, 5],
+    "max_features": 4000,
+    "min_df": 5,
+    "regularization_C": 10,
+    "class_weight": null,
+    "confidence_threshold": 0.4
+  },
+  "final_test_metrics": {
+    "accuracy": 0.9983,
+    "macro_precision": 0.9983,
+    "macro_recall": 0.9983,
+    "macro_f1": 0.9983,
+    "abstention_rate": 0.0,
+    "coverage": 1.0,
+    "calibration_quality": "not measured",
+    "cross_bank_generalization": "not measured; no real bank identifiers",
+    "cross_statement_format_generalization": "template families held out; actual bank formats not held out",
+    "leakage_check": "synthetic template signature partitions are disjoint; no bank/account/customer holdout"
+  },
+  "labels": ["atm", "imps", "other", "reversal", "upi_merchant", "upi_p2p"],
+  "per_class": {
+    "atm": {"precision": 1.0, "recall": 1.0, "f1": 1.0, "support": 100, "false_positive_rate": 0.0, "false_negative_rate": 0.0},
+    "imps": {"precision": 1.0, "recall": 1.0, "f1": 1.0, "support": 100, "false_positive_rate": 0.0, "false_negative_rate": 0.0},
+    "other": {"precision": 1.0, "recall": 1.0, "f1": 1.0, "support": 100, "false_positive_rate": 0.0, "false_negative_rate": 0.0},
+    "reversal": {"precision": 1.0, "recall": 1.0, "f1": 1.0, "support": 100, "false_positive_rate": 0.0, "false_negative_rate": 0.0},
+    "upi_merchant": {"precision": 1.0, "recall": 0.99, "f1": 0.995, "support": 100, "false_positive_rate": 0.0, "false_negative_rate": 0.01},
+    "upi_p2p": {"precision": 0.9901, "recall": 1.0, "f1": 0.995, "support": 100, "false_positive_rate": 0.002, "false_negative_rate": 0.0}
+  },
+  "confusion_matrix_rows_true_columns_predicted": [
+    [100, 0, 0, 0, 0, 0],
+    [0, 100, 0, 0, 0, 0],
+    [0, 0, 100, 0, 0, 0],
+    [0, 0, 0, 100, 0, 0],
+    [0, 0, 0, 0, 99, 1],
+    [0, 0, 0, 0, 0, 100]
+  ],
+  "error_analysis": "One synthetic merchant narration was predicted as UPI person-to-person; no reversal confusion occurred.",
+  "limitations": [
+    "All records are generated, not real bank statements.",
+    "Reversal labels identify narration templates, not independently verified failed payments or completed refunds.",
+    "High template-held-out scores do not establish real-world reliability.",
+    "No probability calibration study or confidence interval is included for these synthetic template-generated examples."
+  ],
+  "baseline_comparison_on_same_final_test": {
+    "dataset_category": "synthetic",
+    "accuracy": 0.915,
+    "macro_f1": 0.9436,
+    "reversal_precision": 1.0,
+    "reversal_recall": 0.5,
+    "reversal_f1": 0.6667,
+    "notes": "Previous production model evaluated at its stored confidence threshold; retained baseline file is ml/model.previous.json."
+  }
+}

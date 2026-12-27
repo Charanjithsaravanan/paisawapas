@@ -4,3 +4,13 @@ __pycache__/
 .env
 private/
 ml/real_test.csv
+ml/real_labeled.csv
+ml/data/real/
+data/real/raw/
+data/real/processed/
+data/real/labeled/
+data/real/evaluation/
+data/external/**/raw/
+data/external/**/processed/
+private/**
+ml/reports/external_anomaly_audit.json

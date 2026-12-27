@@ -1,0 +1,15 @@
+{
+  "fixture_notice": "Synthetic examples for software tests only; not verified bank-specific formats.",
+  "cases": [
+    {"name": "upi_person_transfer", "system": "UPI", "debit": "UPI/P2A/635212345678/TEST BENEFICIARY", "credit": "UPI REV/635212345678"},
+    {"name": "upi_merchant", "system": "UPI", "debit": "UPI/P2M/634412340001/TEST SHOP", "credit": "UPI REFUND/634412340001"},
+    {"name": "imps_labelled_utr", "system": "IMPS", "debit": "IMPS UTR: IMPS202612270001", "credit": "IMPS REV UTR IMPS202612270001"},
+    {"name": "atm_rrn", "system": "ATM", "debit": "ATM CASH RRN 123456789012", "credit": "ATM REV RRN 123456789012"},
+    {"name": "card_reference", "system": "CARD", "debit": "POS CARD REF: CARD20261227001", "credit": "CARD REFUND REF CARD20261227001"},
+    {"name": "no_reference", "system": "ATM", "debit": "ATM CASH TEST LOCATION", "credit": "ATM REVERSAL"},
+    {"name": "unrelated_number", "system": "UPI", "debit": "UTILITY BILL 999999999999", "credit": "CREDIT ADJUSTMENT"},
+    {"name": "duplicate_amount", "system": "UPI", "debit": "UPI/P2A/635212345678", "credit": "UPI REV/635212345678"},
+    {"name": "partial_reversal", "system": "UPI", "debit": "UPI/P2A/635212345678", "credit": "UPI REV/635212345678"},
+    {"name": "ambiguous_candidates", "system": "UPI", "debit": "UPI TRANSFER TEST", "credit": "UPI REVERSAL TEST"}
+  ]
+}

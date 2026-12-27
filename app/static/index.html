@@ -21,18 +21,23 @@
     <section class="panel" id="upload">
       <div class="row">
         <label class="btn primary">Upload statement
-          <input type="file" id="file" accept=".csv,.xlsx" hidden>
+          <input type="file" id="file" accept=".csv,.xlsx,.json" hidden>
         </label>
         <button class="btn" id="sample">Try sample statement</button>
       </div>
-      <p class="hint">CSV or XLSX. Your file is read once and not saved on the server.</p>
+      <p class="hint">CSV, XLSX, or transaction JSON. Your file is read for this request and not intentionally retained by the app.</p>
       <p class="status" id="status" role="status"></p>
       <form id="mapping" hidden>
-        <p><b>Which columns are these?</b></p>
-        <label>Date <select name="date"></select></label>
+        <p><b>Review statement columns</b></p>
+        <label>Transaction date (used for RBI TAT) <select name="transaction_date"></select></label>
+        <label>Value date (kept for reconciliation) <select name="value_date"></select></label>
+        <label>Transaction date format (optional, e.g. %d/%m/%Y) <input name="transaction_date_format" autocomplete="off"></label>
+        <label>Value date format (optional, e.g. %d/%m/%Y) <input name="value_date_format" autocomplete="off"></label>
         <label>Description <select name="narration"></select></label>
         <label>Debit <select name="debit"></select></label>
         <label>Credit <select name="credit"></select></label>
+        <label class="check"><input type="checkbox" name="transaction_date_confirmed" value="true">
+          I verified this source column is the transaction date</label>
         <button class="btn primary">Read statement</button>
       </form>
     </section>
@@ -55,7 +60,19 @@
           <option value="upi_merchant">UPI to a shop</option>
           <option value="imps">IMPS</option>
           <option value="atm">ATM, no cash</option>
+          <option value="card">Card payment</option>
         </select></label>
+        <label>Verified incident <select name="incident" required>
+          <option value="">Choose what happened</option>
+          <option value="upi_transfer_beneficiary_not_credited">UPI transfer: recipient not credited</option>
+          <option value="upi_merchant_confirmation_missing">UPI merchant: confirmation missing</option>
+          <option value="imps_beneficiary_not_credited">IMPS: recipient not credited</option>
+          <option value="atm_cash_not_dispensed">ATM: cash not dispensed</option>
+          <option value="card_to_card_beneficiary_not_credited">Card transfer: recipient not credited</option>
+          <option value="pos_confirmation_missing">Card at shop: confirmation missing</option>
+        </select></label>
+        <label class="check"><input type="checkbox" name="domestic_transaction" value="true" required>
+          Both sending and receiving sides were in India</label>
         <button class="btn primary">Add case</button>
       </form>
     </details>

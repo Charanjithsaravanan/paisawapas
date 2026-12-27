@@ -1,13 +1,24 @@
 // The browser keeps the cases; the server only calculates.
 const $ = (selector) => document.querySelector(selector);
 const KEY = "paisawapas-cases";
-const STAMPS = { confirm: "PLEASE CONFIRM", owed: "OWED", stuck: "NOT REFUNDED", paid: "PAID",
-  on_time: "ON TIME", waiting: "WAITING", not_failed: "NOT A FAILURE" };
+const STAMPS = { confirm: "PLEASE CONFIRM", manual_review: "NEEDS REVIEW",
+  potential_compensation: "POSSIBLE COMPENSATION", stuck: "NOT REFUNDED",
+  compensation_recorded: "CHECK CREDIT", on_time: "ON TIME", waiting: "WAITING",
+  not_failed: "NOT A FAILURE" };
 const TYPES = { "": "Choose type", upi_p2p: "UPI to a person", upi_merchant: "UPI to a shop",
-  imps: "IMPS", atm: "ATM, no cash" };
+  imps: "IMPS", atm: "ATM, no cash", card: "Card payment" };
 let cases = [];
+const INCIDENTS = {
+  atm_cash_not_dispensed: "ATM debit, cash not dispensed",
+  card_to_card_beneficiary_not_credited: "Card transfer, recipient card not credited",
+  pos_confirmation_missing: "Card at shop, confirmation missing",
+  imps_beneficiary_not_credited: "IMPS debit, recipient not credited",
+  upi_transfer_beneficiary_not_credited: "UPI to person, recipient not credited",
+  upi_merchant_confirmation_missing: "UPI merchant payment, confirmation missing"
+};
 let draftFor = null;
 let pendingFile = null;
+let lastDateMapping = null;
 const openCards = new Set(); // keeps "details" open across redraws
 
 // Statement text is untrusted, so escape it before putting it in the page.
@@ -49,7 +60,7 @@ function card(c) {
   const total = Math.max(c.days_allowed + c.days_late, 1);
   const options = Object.entries(TYPES).map(([value, label]) =>
     `<option value="${value}" ${value === (c.type || "") ? "selected" : ""}>${label}</option>`);
-  const claimable = ["owed", "stuck"].includes(c.state);
+  const claimable = ["potential_compensation", "stuck"].includes(c.state);
   const esc = c.escalation;
   return `<article class="case" data-id="${escapeHtml(c.id)}">
     <div class="case-head">
@@ -63,11 +74,13 @@ function card(c) {
       <i class="allowed" style="width:${(c.days_allowed / total) * 100}%"></i>
       <i class="late" style="width:${(c.days_late / total) * 100}%"></i>
     </div>
-    <div class="dates"><span>Paid ${niceDate(c.debit_date)}</span>
+    <div class="dates"><span>Transaction ${niceDate(c.transaction_date) || "needs review"}</span>
       <span>Due ${niceDate(c.deadline)}</span>
-      <span>${c.reversal_date ? "Refunded" : "Still waiting,"} ${end}</span></div>
-    <p><b>${c.days_late} day(s) late · ${rupees(c.owed)} ${c.state === "confirm" ? "possible" : "owed"}</b>
-      ${c.match === "suggested" ? "<br><small>Matched by amount only. Check this pair.</small>" : ""}</p>
+      <span>${c.relationship_kind === "reversal" ? "Reversed" : c.relationship_kind === "refund" ? "Possible refund" : c.reversal_date ? "Credit candidate" : "Still waiting,"} ${end}</span></div>
+    <p class="hint">Bank value date: ${niceDate(c.value_date) || "not available"} · Date source: ${escapeHtml(c.transaction_date_source || "manual entry")} (${escapeHtml(c.transaction_date_mapping_confidence || "not verified")})</p>
+    <p><b>${c.days_late ?? 0} day(s) late · ${rupees(c.owed)} preliminary estimate</b>
+      <br><small>${escapeHtml(c.match_status || c.match_classification || c.match || "manual")} (${Math.round((c.match_confidence || 0) * 100)}%):
+      ${escapeHtml([...(c.match_evidence || []), ...(c.conflicting_evidence || [])].join("; ") || "not available")}</small></p>
     ${c.confirmed_failed === null ? `<div class="question">
       <p>Did this payment actually fail? A returned order does not count.</p>
       <div class="row"><button class="btn primary" data-failed="true">Yes, it failed</button>
@@ -77,19 +90,40 @@ function card(c) {
     <summary>Payment details and bank follow-up</summary>
     <div class="fields">
       <label>Payment type <select data-field="type">${options.join("")}</select></label>
+      <label class="check"><input type="checkbox" data-field="transaction_date_verified" ${c.transaction_date_verified ? "checked" : ""}>
+        I verified this is the transaction date used for the RBI deadline</label>
+      <label>What exactly happened? <select data-field="incident">
+        <option value="">Choose only what you verified</option>
+        ${Object.entries(INCIDENTS).map(([value, label]) =>
+          `<option value="${value}" ${value === c.incident ? "selected" : ""}>${label}</option>`).join("")}
+      </select></label>
+      ${["weak_amount", "ambiguous", "suggested"].includes(c.match) ||
+        ["STRONG_COMPOSITE_MATCH", "WEAK_AMOUNT_MATCH", "AMBIGUOUS_MATCH", "PARTIAL_REVERSAL"].includes(c.match_classification) ||
+        ["probable_match", "ambiguous_match", "partial_reversal", "possible_refund", "insufficient_evidence"].includes(c.match_status) ?
+        `<label class="check"><input type="checkbox" data-field="match_verified" ${c.match_verified ? "checked" : ""}>
+        I checked that this credit belongs to this debit</label>` : ""}
+      <label class="check"><input type="checkbox" data-field="domestic_transaction" ${c.domestic_transaction ? "checked" : ""}>
+        Both sending and receiving sides were in India</label>
       <label>Compensation already received (₹)
         <input type="number" min="0" data-field="compensation_received" value="${c.compensation_received}"></label>
-      <label>Date you complained to the bank
+      <label>Date bank received your complaint
         <input type="date" data-field="complaint_date" value="${c.complaint_date || ""}"></label>
+      <label class="check"><input type="checkbox" data-field="complaint_acknowledged" ${c.complaint_acknowledged ? "checked" : ""}>
+        I have proof the bank received it</label>
+      <label>Bank / payment-system response period (days; check official guidance)
+        <input type="number" min="30" max="365" data-field="ombudsman_wait_days" value="${c.ombudsman_wait_days ?? ""}"></label>
       <label>Bank's reply <select data-field="bank_reply">
-        <option value="none">No final reply</option>
-        <option value="unsatisfactory" ${c.bank_reply === "unsatisfactory" ? "selected" : ""}>I'm not satisfied</option>
+        <option value="none">No response</option>
+        <option value="unsatisfactory" ${["unsatisfactory", "rejected"].includes(c.bank_reply) ? "selected" : ""}>Reply rejected / not satisfactory</option>
+        <option value="accepted" ${c.bank_reply === "accepted" ? "selected" : ""}>Resolved and accepted</option>
       </select></label>
     </div>
     </details>
-    ${esc ? `<p class="hint">Ombudsman: ${esc.expired ? "the filing window has closed."
+    ${c.state === "manual_review" ? `<p class="hint">No compensation estimate yet. ${escapeHtml((c.missing_evidence || []).join("; "))}</p>` : ""}
+    ${c.rule ? `<p class="hint">Preliminary RBI rule: ${escapeHtml(c.rule.paragraph)}; verified ${escapeHtml(c.rule.last_verified)}.</p>` : ""}
+    ${esc ? `<p class="hint">Ombudsman timing is preliminary: ${esc.expired ? "the filing window may have closed."
       : esc.eligible ? `you can file until ${niceDate(esc.closes_on)}.`
-      : `opens on ${niceDate(esc.opens_on)}.`}</p>` : ""}
+      : esc.opens_on ? `opens on ${niceDate(esc.opens_on)}.` : "manual review needed."}</p>` : ""}
     <div class="row">
       ${claimable ? `<button class="btn primary" data-draft="bank">Write complaint</button>` : ""}
       ${esc?.eligible ? `<button class="btn" data-draft="ombudsman">Ombudsman draft</button>` : ""}
@@ -133,9 +167,16 @@ async function load(promise) {
   try {
     const data = await promise;
     cases = data.cases;
-    $("#mapping").hidden = true;
+    lastDateMapping = data.date_mapping || null;
+    const needsDateReview = data.date_mapping?.requires_user_confirmation;
+    if (needsDateReview) askDateMapping(data.date_mapping);
+    else $("#mapping").hidden = true;
     await refresh(data.transactions_read);
-    $("#status").textContent = cases.length ? "" : "No reversed payments found in this statement.";
+    const report = data.processing_report;
+    const ingestionStatus = report
+      ? `${report.rows_accepted} rows read; ${report.rows_ignored} ignored; ${report.rows_requiring_review} need review; ${report.possible_duplicate_rows} possible duplicates.`
+      : cases.length ? "" : "No candidate debit and reversal pairs found in this statement.";
+    if (!needsDateReview) $("#status").textContent = ingestionStatus;
   } catch (error) {
     if (error.detail?.error === "columns") return askColumns(error.detail.headers);
     $("#status").textContent = error.message;
@@ -144,9 +185,23 @@ async function load(promise) {
 
 function askColumns(headers) {
   $("#status").textContent = "I couldn't recognise the columns.";
-  const options = headers.map((h) => `<option>${escapeHtml(h)}</option>`).join("");
+  const options = `<option value="">Automatic</option>` + headers.map((h) => `<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join("");
   document.querySelectorAll("#mapping select").forEach((s) => { s.innerHTML = options; });
   $("#mapping").hidden = false;
+}
+
+function askDateMapping(info) {
+  const choices = info.date_headers || [];
+  const options = `<option value="">Not present / automatic</option>` + choices.map((item) =>
+    `<option value="@index:${item.column_index}">${escapeHtml(item.header)} (column ${item.column_index + 1})</option>`).join("");
+  $("#mapping").querySelectorAll("select").forEach((s) => { s.innerHTML = options; });
+  const tx = info.transaction_date || {};
+  const value = info.value_date || {};
+  $("#mapping [name=transaction_date]").value = tx.column_index == null ? "" : `@index:${tx.column_index}`;
+  $("#mapping [name=value_date]").value = value.column_index == null ? "" : `@index:${value.column_index}`;
+  $("#mapping [name=transaction_date_confirmed]").checked = false;
+  $("#mapping").hidden = false;
+  $("#status").textContent = "Confirm which source column is the transaction date before using a deadline. Value Date is kept separately.";
 }
 
 function upload(mapping) {
@@ -163,14 +218,37 @@ $("#file").addEventListener("change", (e) => {
 });
 $("#mapping").addEventListener("submit", (e) => {
   e.preventDefault();
-  upload(Object.fromEntries(new FormData(e.target)));
+  const mapping = Object.fromEntries(new FormData(e.target));
+  for (const field of ["transaction_date", "value_date"]) {
+    if (mapping[field]?.startsWith("@index:")) {
+      mapping[`${field}_index`] = mapping[field].slice(7);
+      delete mapping[field];
+    }
+  }
+  Object.keys(mapping).forEach((key) => { if (!mapping[key]) delete mapping[key]; });
+  if (pendingFile) return upload(mapping);
+  const currentHeader = lastDateMapping?.transaction_date?.source_header || "";
+  const selectedHeader = mapping.transaction_date_index !== undefined
+    ? (lastDateMapping?.date_headers || []).find((item) => String(item.column_index) === mapping.transaction_date_index)?.header
+    : mapping.transaction_date;
+  if (selectedHeader !== currentHeader || mapping.value_date_index !== undefined || mapping.value_date) {
+    $("#status").textContent = "Re-upload the statement to apply a different date-column mapping.";
+    return;
+  }
+  cases.forEach((c) => {
+    c.transaction_date_verified = Boolean(mapping.transaction_date_confirmed);
+    c.transaction_date_mapping_confidence = c.transaction_date_verified ? "user_confirmed" : "requires_user_confirmation";
+  });
+  $("#mapping").hidden = true;
+  refresh().catch((error) => { $("#status").textContent = error.message; });
 });
-$("#sample").addEventListener("click", () => load(api("/api/sample")));
+$("#sample").addEventListener("click", () => { pendingFile = null; load(api("/api/sample")); });
 
 $("#manual").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = Object.fromEntries(new FormData(e.target));
-  cases.push({ ...f, amount: Number(f.amount), id: "manual-" + Date.now(), match: "manual",
+  cases.push({ ...f, transaction_date: f.debit_date, transaction_date_verified: true,
+    transaction_date_mapping_confidence: "user_entered", amount: Number(f.amount), id: "manual-" + Date.now(), match: "manual",
     confirmed_failed: true, compensation_received: 0, bank_reply: "none" });
   e.target.reset();
   try { await refresh(); } catch (error) { cases.pop(); save(); $("#status").textContent = error.message; }
@@ -186,8 +264,10 @@ $("#cases").addEventListener("change", async (e) => {
   if (!field) return;
   const c = cases.find((item) => item.id === e.target.closest(".case").dataset.id);
   const value = e.target.value;
-  c[field] = field === "compensation_received" ? Math.max(0, Number(value) || 0) : value || null;
-  if (field === "bank_reply") c.reply_date = value === "unsatisfactory"
+  c[field] = field === "compensation_received" ? Math.max(0, Number(value) || 0)
+    : ["domestic_transaction", "complaint_acknowledged", "match_verified", "transaction_date_verified"].includes(field) ? e.target.checked
+    : ["ombudsman_wait_days"].includes(field) ? (value ? Number(value) : null) : value || null;
+  if (field === "bank_reply") c.reply_date = ["unsatisfactory", "rejected", "accepted"].includes(value)
     ? new Date().toLocaleDateString("en-CA") : null;
   await refresh().catch((error) => { $("#status").textContent = error.message; });
 });

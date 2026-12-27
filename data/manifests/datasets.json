@@ -1,0 +1,286 @@
+{
+  "manifest_version": "external-dataset-report-v1",
+  "generated_utc": "2026-12-27T04:56:24.881005+00:00",
+  "datasets": [
+    {
+      "source": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements",
+      "owner": "AgamiAI Inc.",
+      "license": "Apache-2.0 (dataset card)",
+      "synthetic_or_real": "synthetic",
+      "revision": "e921370fcd61cdeeb25a55fa34e476dfabf18be8",
+      "acquired_scope": "all digital JSON fixtures from Type 1 and Type 2; scanned PDFs excluded",
+      "statement_files": 200,
+      "transaction_rows": 32349,
+      "column_count": 32,
+      "raw_transaction_fields": [
+        "account_holder",
+        "account_holder_address",
+        "account_number",
+        "account_type",
+        "available_balance",
+        "balance",
+        "bank_name",
+        "branch_code",
+        "branch_name",
+        "branch_phone",
+        "cheque_no",
+        "closing_balance",
+        "cr_dr",
+        "credit",
+        "currency",
+        "customer_id",
+        "date",
+        "debit",
+        "description",
+        "end_date",
+        "failed",
+        "ifsc_code",
+        "interest_rate",
+        "micr_code",
+        "opening_balance",
+        "start_date",
+        "statement_date",
+        "transaction_amount",
+        "transaction_id",
+        "transactions",
+        "txn_posted_date",
+        "value_date"
+      ],
+      "missing_values": {
+        "account_holder": 0,
+        "account_holder_address": 0,
+        "account_number": 0,
+        "account_type": 0,
+        "available_balance": 16204,
+        "balance": 16145,
+        "bank_name": 0,
+        "branch_code": 0,
+        "branch_name": 0,
+        "branch_phone": 0,
+        "cheque_no": 0,
+        "closing_balance": 0,
+        "cr_dr": 16204,
+        "credit": 16145,
+        "currency": 0,
+        "customer_id": 0,
+        "date": 0,
+        "debit": 16145,
+        "description": 0,
+        "end_date": 0,
+        "failed": 0,
+        "ifsc_code": 0,
+        "interest_rate": 0,
+        "micr_code": 0,
+        "opening_balance": 0,
+        "start_date": 0,
+        "statement_date": 0,
+        "transaction_amount": 16204,
+        "transaction_id": 16204,
+        "transactions": 0,
+        "txn_posted_date": 16204,
+        "value_date": 0
+      },
+      "exact_duplicate_records": 0,
+      "payment_type_distribution": {
+        "UNKNOWN": 32349
+      },
+      "transaction_status_distribution": {
+        "UNKNOWN": 32349
+      },
+      "source_failed_field_distribution": {
+        "False": 32072,
+        "True": 277
+      },
+      "reversal_label_availability": "narration descriptions may contain reversal wording; no linked debit/credit labels",
+      "label_quality": "synthetic records; failed field preserved as provenance but not promoted to outcome",
+      "schema_compatibility": "structured JSON is adaptable; app JSON support added; no status inferred",
+      "app_parser_compatibility": {
+        "files_attempted": 200,
+        "files_failed": 0,
+        "failure_types": {},
+        "rows_accepted": 32072,
+        "rows_skipped": 277
+      },
+      "balance_consistency": {
+        "balance_steps_checked": 16204,
+        "balance_steps_missing": 16145,
+        "balance_steps_inconsistent": 1978,
+        "tolerance_rupees": 0.02
+      },
+      "processed_artifact": {
+        "path": "data/external/agami_bank_statements/processed/transactions.jsonl",
+        "rows": 32349,
+        "sha256": "53b65b67d3ebdb5b1d9f28a0c78df4d585972cab117fd9d5741692c227ca043c"
+      },
+      "known_limitations": [
+        "business current accounts only",
+        "no personal/savings representation",
+        "no failed-payment ground truth or verified reversal pairs",
+        "only 2 of 4 digital/scanned groups acquired; scanned PDFs excluded"
+      ]
+    },
+    {
+      "source": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing",
+      "owner": "TARizvi",
+      "license": "Apache-2.0 (dataset card)",
+      "synthetic_or_real": "synthetic",
+      "revision": "f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21",
+      "original_split_row_counts": {
+        "train": {
+          "rows": 5000,
+          "exact_duplicates": 0
+        },
+        "val": {
+          "rows": 300,
+          "exact_duplicates": 0
+        },
+        "test_id": {
+          "rows": 500,
+          "exact_duplicates": 0
+        },
+        "test_ood": {
+          "rows": 500,
+          "exact_duplicates": 0
+        }
+      },
+      "row_count": 6300,
+      "column_count": 11,
+      "raw_fields": [
+        "label",
+        "label.amount",
+        "label.channel",
+        "label.date",
+        "label.direction",
+        "label.kind",
+        "label.reference",
+        "meta",
+        "meta.source",
+        "meta.template",
+        "text"
+      ],
+      "missing_values": {
+        "label.reference": 1721,
+        "label.balance": 2491,
+        "label.counterparty": 1218
+      },
+      "exact_duplicate_records": 0,
+      "payment_type_distribution": {
+        "UNKNOWN": 1863,
+        "other": 2005,
+        "upi_merchant": 1469,
+        "upi_p2p": 467,
+        "atm": 334,
+        "imps": 162
+      },
+      "transaction_status_distribution": {
+        "UNKNOWN": 6300
+      },
+      "reversal_label_availability": "no verified reversal-pair label; source upi_refund/card_refund kinds are not proof of reversal",
+      "label_quality": "synthetic category/kind annotations; split and OOD metadata preserved; not failure outcomes",
+      "schema_compatibility": "narration and amount/direction/reference/date extractable; source kind mapped only when unambiguous",
+      "processed_artifacts": [
+        {
+          "path": "data/external/tarizvi_bank_parsing/processed/train.jsonl",
+          "rows": 5000,
+          "sha256": "456edae3093a3894eefe9ee96f1217abb7da814ff2b5e87be7c148c864b26328"
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/processed/val.jsonl",
+          "rows": 300,
+          "sha256": "8633029ad0fe47894c241d225a029d71c1f98900cb9f044448a522b73a9b4e6e"
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/processed/test_id.jsonl",
+          "rows": 500,
+          "sha256": "96944a4787b3e696682adee22984e231f53e837a325a0acfa8e568b13ea9aa37"
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/processed/test_ood.jsonl",
+          "rows": 500,
+          "sha256": "a22629abd8e5559212932d94d933be15634b04c0479a7726bd0caf639c7744bb"
+        }
+      ],
+      "known_limitations": [
+        "fictional bank names are not real-bank coverage",
+        "bank identity is not represented as production institution evidence",
+        "status labels are absent; isolated rows do not support reversal matching"
+      ]
+    },
+    {
+      "source": "https://sikhonow.in/projects/python-upi-transactions-eda",
+      "download_url": "https://sikhonow.in/datasets/upi-transactions.csv",
+      "owner": "SikhoNow",
+      "license": "CC BY 4.0",
+      "required_attribution": "Synthetic dataset by SikhoNow (sikhonow.in/projects)",
+      "synthetic_or_real": "synthetic",
+      "version": "CSV content SHA-256 recorded in checksums manifest",
+      "row_count": 3024,
+      "column_count": 13,
+      "columns": [
+        "txn_id",
+        "txn_time",
+        "user_id",
+        "user_age_group",
+        "state",
+        "device_os",
+        "upi_app",
+        "payer_bank",
+        "txn_type",
+        "merchant_category",
+        "amount",
+        "status",
+        "failure_reason"
+      ],
+      "missing_values": {
+        "txn_id": 0,
+        "txn_time": 0,
+        "user_id": 0,
+        "user_age_group": 0,
+        "state": 0,
+        "device_os": 0,
+        "upi_app": 0,
+        "payer_bank": 0,
+        "txn_type": 0,
+        "merchant_category": 1111,
+        "amount": 0,
+        "status": 0,
+        "failure_reason": 2936
+      },
+      "exact_duplicate_records": 24,
+      "duplicate_transaction_ids": 24,
+      "p2m_missing_merchant_category": 27,
+      "payment_type_distribution": {
+        "upi_p2p": 1084,
+        "upi_merchant": 1940
+      },
+      "transaction_status_distribution": {
+        "SUCCESS": 2923,
+        "FAILED": 88,
+        "PENDING": 13
+      },
+      "failure_reason_distribution": {
+        "MISSING": 2936,
+        "Insufficient balance": 29,
+        "Bank server unavailable": 18,
+        "Timeout": 17,
+        "Incorrect UPI PIN": 20,
+        "Limit exceeded": 4
+      },
+      "reversal_label_availability": "none; transaction status is not a reversal pair",
+      "label_quality": "source provides synthetic status values and reasons; not bank-confirmed outcomes",
+      "schema_compatibility": "status workflow only; no narration, statement direction, reference-pair, or balance fields",
+      "processed_artifact": {
+        "path": "data/external/sikhonow_upi/processed/transactions.jsonl",
+        "rows": 3024,
+        "sha256": "dce28da60f6e24e41cdcc3be5336a15a66627052f84e45cf70911a96d61f16cd"
+      },
+      "known_limitations": [
+        "fictional banks/apps/users",
+        "24 duplicate rows reported by source",
+        "27 P2M rows have missing merchant category",
+        "no linked reversal records"
+      ]
+    }
+  ],
+  "outcome_note": "No dataset provides independently bank-confirmed failed-payment/reversal outcomes."
+}

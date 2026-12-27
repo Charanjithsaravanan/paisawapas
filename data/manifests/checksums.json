@@ -1,0 +1,2887 @@
+{
+  "retrieved_at_utc": "2026-12-27T04:30:59.967110+00:00",
+  "operation": "download",
+  "datasets": [
+    {
+      "repo": "AgamiAI/Indian-Bank-Statements",
+      "revision": "e921370fcd61cdeeb25a55fa34e476dfabf18be8",
+      "expected_files": 200,
+      "files": [
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00001.json",
+          "bytes": 52412,
+          "sha256": "9855f814e9e2c8bd1821b022598b804e455b3e701b99de6112c04c2872633fa2",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00001.json?download=true",
+          "expected_bytes": 52412,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00002.json",
+          "bytes": 52251,
+          "sha256": "8308087b111cb2ea36ae3e5e5154e20103e67f5803d2249e741a6db9305df1ed",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00002.json?download=true",
+          "expected_bytes": 52251,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00003.json",
+          "bytes": 51249,
+          "sha256": "1aad5c48145147fef1d560801a2beb4bbf63cdf55171525172fadd5b7c89f0e2",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00003.json?download=true",
+          "expected_bytes": 51249,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00004.json",
+          "bytes": 50363,
+          "sha256": "b01454fb787d540d3363483c6ae9ffede35f431de4653718e5b4b3837c17c8eb",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00004.json?download=true",
+          "expected_bytes": 50363,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00005.json",
+          "bytes": 55039,
+          "sha256": "bdd7e5f01f7db64dfc0037a8b37cf2c75607ccbda21dbc0911672582e2e81dd4",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00005.json?download=true",
+          "expected_bytes": 55039,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00006.json",
+          "bytes": 51368,
+          "sha256": "7701007fe2e8218e470816e2fd6047fc457712df88662eaeefb8dea766a2b386",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00006.json?download=true",
+          "expected_bytes": 51368,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00007.json",
+          "bytes": 52328,
+          "sha256": "feecd3618bb3ea15a6a85fc12f56d302feff8b629ee3b950ed91328a691ec102",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00007.json?download=true",
+          "expected_bytes": 52328,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00008.json",
+          "bytes": 53597,
+          "sha256": "97ffa857162a5449571592a00deb64e5a50f89f8cb8b613fef4c914f7aca3dbe",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00008.json?download=true",
+          "expected_bytes": 53597,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00009.json",
+          "bytes": 50997,
+          "sha256": "70457d285ad5f77fbbbcae92ea59ba1b2be8b74b14f71e036fc14ac87a9e08bf",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00009.json?download=true",
+          "expected_bytes": 50997,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00010.json",
+          "bytes": 54131,
+          "sha256": "d10c0d4122cab3b510916e84d3f590e4564387e2433555dcab6413d0daeb4dd4",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00010.json?download=true",
+          "expected_bytes": 54131,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00011.json",
+          "bytes": 51438,
+          "sha256": "e1c87ec50235d2be6e2b0fdb44b262e2105e5589c8f3aa59e95f330f00a8479d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00011.json?download=true",
+          "expected_bytes": 51438,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00012.json",
+          "bytes": 53450,
+          "sha256": "600294479b3e444833146dcbac0d459bdcadf4b942775e86ecb96f770a4ab52b",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00012.json?download=true",
+          "expected_bytes": 53450,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00013.json",
+          "bytes": 50641,
+          "sha256": "2a1de8fe966f0e676ab18fba69dca828cc922cedc6e8028d2d0b2a1e6952de9f",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00013.json?download=true",
+          "expected_bytes": 50641,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00014.json",
+          "bytes": 51544,
+          "sha256": "a174a4e0891c286b86ec394e7ad6f3a94ff9c284e317af9c805153f9431a40de",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00014.json?download=true",
+          "expected_bytes": 51544,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00015.json",
+          "bytes": 53452,
+          "sha256": "4f1409cb9e32d1b13945d4fb7fc8c5144c8ca144760b14e437142ac7e40b582d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00015.json?download=true",
+          "expected_bytes": 53452,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00016.json",
+          "bytes": 51442,
+          "sha256": "e94315d45ef643e6bfb6fbb8a4686a1c0d48c6f3c8e35a108aea74436110e16f",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00016.json?download=true",
+          "expected_bytes": 51442,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00017.json",
+          "bytes": 52122,
+          "sha256": "384123911180ebb92e89cd7bdbd00efbf18988691a88d2d2ad91b0608f5abafd",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00017.json?download=true",
+          "expected_bytes": 52122,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00018.json",
+          "bytes": 54037,
+          "sha256": "e3606210e9838795bc3be0228531a7d85166ea5b227ce6aa763b237fff14bd2b",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00018.json?download=true",
+          "expected_bytes": 54037,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00019.json",
+          "bytes": 53533,
+          "sha256": "ca1fa04de001079fbf5670dad3072297a0ba662c9242533a5aeb8865801c9f73",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00019.json?download=true",
+          "expected_bytes": 53533,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00020.json",
+          "bytes": 50521,
+          "sha256": "eda2fd8b6d4fb8839e3f3fe56926e56832f06288ae9c2ad293a75bebf13fb5d0",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00020.json?download=true",
+          "expected_bytes": 50521,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00021.json",
+          "bytes": 55180,
+          "sha256": "45369b83fd45f54138f0996ab0560972c6a9e9973b4e0ed09bb30eb5c234f720",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00021.json?download=true",
+          "expected_bytes": 55180,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00022.json",
+          "bytes": 54679,
+          "sha256": "a7bddfe8d01b5d7aa26f465a52a700751b4ef979f4cc5689d2e9ff6934ca5cd2",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00022.json?download=true",
+          "expected_bytes": 54679,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00023.json",
+          "bytes": 51844,
+          "sha256": "26741f8bb7af172209e7888a16f73da6926f5177cb80e40c88231fabbbeb3ed9",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00023.json?download=true",
+          "expected_bytes": 51844,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00024.json",
+          "bytes": 52830,
+          "sha256": "b0fab389931f3872d558fcadf17b0fd9e352cbad57f23dc83b5e1f672f14a8f6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00024.json?download=true",
+          "expected_bytes": 52830,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00025.json",
+          "bytes": 50609,
+          "sha256": "5024c3cf32f5a063016d6ba8478687202cef3342feb1aa88759412bf19fa7239",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00025.json?download=true",
+          "expected_bytes": 50609,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00026.json",
+          "bytes": 51469,
+          "sha256": "fe94133779a32b150d5d77445e85cd2612afb85f1e2ee0b7e46eb56d9819ca8a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00026.json?download=true",
+          "expected_bytes": 51469,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00027.json",
+          "bytes": 51773,
+          "sha256": "3751b5f47d4fe3b83b96443a50a1373147c273be4c700826530c4abbb52a9cca",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00027.json?download=true",
+          "expected_bytes": 51773,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00028.json",
+          "bytes": 53568,
+          "sha256": "0c6127f4e941985a767dd85c134e0c115ddb484e57d11fe7e2f28383b569a5c5",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00028.json?download=true",
+          "expected_bytes": 53568,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00029.json",
+          "bytes": 51643,
+          "sha256": "0e54739f7de769ee1b72b8cf5f3e00902b2c7b876bf0c87a2cab010362534642",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00029.json?download=true",
+          "expected_bytes": 51643,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00030.json",
+          "bytes": 50950,
+          "sha256": "3659be7ef0774ae5d0c227a1dadaff9ac1dc410c78c2e594e370814db94fa9ca",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00030.json?download=true",
+          "expected_bytes": 50950,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00031.json",
+          "bytes": 55397,
+          "sha256": "461c25a7861f1ea56f45a858a2229be521d80612a4f1a3a07c9bf609fc9c681e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00031.json?download=true",
+          "expected_bytes": 55397,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00032.json",
+          "bytes": 51887,
+          "sha256": "4217ed7eff72342ec7917e11090fb853fb75b2eeca7ad953d366836b40bb2a85",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00032.json?download=true",
+          "expected_bytes": 51887,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00033.json",
+          "bytes": 53202,
+          "sha256": "a6e83f8515d8ce1b72f57bb2e75162f191d74a0eb463859763a019420ed6f7a8",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00033.json?download=true",
+          "expected_bytes": 53202,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00034.json",
+          "bytes": 53632,
+          "sha256": "4e85103f6595a54bcc6585e308bd694379e6f3087a1d33e48f5bbf06e83d2c74",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00034.json?download=true",
+          "expected_bytes": 53632,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00035.json",
+          "bytes": 49924,
+          "sha256": "a86868bd49f202f53f928f9017683da5a9542b17bd67e6bf62ac71a7a84ec20a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00035.json?download=true",
+          "expected_bytes": 49924,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00036.json",
+          "bytes": 53247,
+          "sha256": "5af1dbea2355545f30e481879a27a99db6cecbeebb0da7dd0c9dcfc4c8f01ecf",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00036.json?download=true",
+          "expected_bytes": 53247,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00037.json",
+          "bytes": 51040,
+          "sha256": "dbfbcbb505ec30586c1aec8d66df4df881552db45cec691e26f5d9017c6cacd6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00037.json?download=true",
+          "expected_bytes": 51040,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00038.json",
+          "bytes": 54322,
+          "sha256": "1831afd93dc71c67fc939fa89ce0e93e64bd44b4200176a816aba5bf8947ef18",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00038.json?download=true",
+          "expected_bytes": 54322,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00039.json",
+          "bytes": 52718,
+          "sha256": "03a5dc33c32f8ca50aaf5903fe4f636a28bd0c6a4e0f016baf0368f4bdd2a33c",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00039.json?download=true",
+          "expected_bytes": 52718,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00040.json",
+          "bytes": 52696,
+          "sha256": "1c7ed32a81147952822378a05c6d4936c868964159ff76f12de32a51e7447e31",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00040.json?download=true",
+          "expected_bytes": 52696,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00041.json",
+          "bytes": 52519,
+          "sha256": "a1832611cf6ccfa50fedb035cef38941fc574a35f705292153d161758e3f02ca",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00041.json?download=true",
+          "expected_bytes": 52519,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00042.json",
+          "bytes": 52440,
+          "sha256": "57ce76a2137ddc3efbec216af54fb3aa3d83b764a9bde8712abbec87696ca633",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00042.json?download=true",
+          "expected_bytes": 52440,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00043.json",
+          "bytes": 52731,
+          "sha256": "dcf0b1baa49ce6de8a29b3732170d4411db96312b6aa4f76dde06904b660414a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00043.json?download=true",
+          "expected_bytes": 52731,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00044.json",
+          "bytes": 50299,
+          "sha256": "83150097f5d4556ad8dbc5b2f3d373bea2d3f1262bb65a304459bb0f5566fcef",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00044.json?download=true",
+          "expected_bytes": 50299,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00045.json",
+          "bytes": 52300,
+          "sha256": "64418dd611c2d2ecdced60e5760d6d5bc73447aab92195b7741e985bddd61a89",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00045.json?download=true",
+          "expected_bytes": 52300,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00046.json",
+          "bytes": 53298,
+          "sha256": "c15ef641b7f54e897cfcaab9f79b09cd3ebebb04aa133a93d7c22caf7fdbcd3b",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00046.json?download=true",
+          "expected_bytes": 53298,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00047.json",
+          "bytes": 51321,
+          "sha256": "01742703acdf8da0ccdeb0b1aa2794f88cb32faad36a5f74fecb1892165d3ffa",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00047.json?download=true",
+          "expected_bytes": 51321,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00048.json",
+          "bytes": 51579,
+          "sha256": "f05e627afa1db89442217301cbdbebf60a3d322995370977e87f8896f1882b22",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00048.json?download=true",
+          "expected_bytes": 51579,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00049.json",
+          "bytes": 51149,
+          "sha256": "06e966b97addfa9199d22e16693d7c340aeb43599cd706a62bc31347a36b93db",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00049.json?download=true",
+          "expected_bytes": 51149,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00050.json",
+          "bytes": 52631,
+          "sha256": "002ac4fd1b42aa2095be60bb2cee39564e79d1f973d2fa640dfe0eba779548d0",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00050.json?download=true",
+          "expected_bytes": 52631,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00051.json",
+          "bytes": 52703,
+          "sha256": "9d1f0c93552896bd9ffadb80b80be92c0ae35efdf2228165338ce189e9ca685a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00051.json?download=true",
+          "expected_bytes": 52703,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00052.json",
+          "bytes": 51619,
+          "sha256": "cb5094426db8744472d536479f2cc5ae70e14f2528e08c5488c9def99ac54a46",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00052.json?download=true",
+          "expected_bytes": 51619,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00053.json",
+          "bytes": 54419,
+          "sha256": "a3dd6b78f3daa04855db4890bf52e16d858e4ae73ac999c5738caf8bc3769321",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00053.json?download=true",
+          "expected_bytes": 54419,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00054.json",
+          "bytes": 53182,
+          "sha256": "be9d31090679ec334f9e5f98b320838ef6567235786ea2b3cb89156be133c779",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00054.json?download=true",
+          "expected_bytes": 53182,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00055.json",
+          "bytes": 54557,
+          "sha256": "692d7b6dfb880410c188ca1f57eccf9fcf018b0739244cad086319ee12df3c8a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00055.json?download=true",
+          "expected_bytes": 54557,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00056.json",
+          "bytes": 50376,
+          "sha256": "63f0006c95dce54501d524b0130db92b48fe33c472c406bc28d2405fe6d3f7af",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00056.json?download=true",
+          "expected_bytes": 50376,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00057.json",
+          "bytes": 53273,
+          "sha256": "7bd6f67f4d748bef5100c89986d5f1d84477b583284b8fc82664bcd673d05ee6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00057.json?download=true",
+          "expected_bytes": 53273,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00058.json",
+          "bytes": 50790,
+          "sha256": "ecddb2b5de853700541ab1ab2ff70e25b61fa17af4acd0f9bd0e21ec5c46a35d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00058.json?download=true",
+          "expected_bytes": 50790,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00059.json",
+          "bytes": 52048,
+          "sha256": "035e054c49cc900f8c4e3b9c841aae41e75c93c8bf354fecfc5434569af7a571",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00059.json?download=true",
+          "expected_bytes": 52048,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00060.json",
+          "bytes": 55361,
+          "sha256": "0be3f2b60423250b78da36739f463d8eb441c45b8abf3918e13341fcf6410d42",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00060.json?download=true",
+          "expected_bytes": 55361,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00061.json",
+          "bytes": 52885,
+          "sha256": "bee77c59912a8d120b05818ee95a77b85ba1fe0db8b8d951c777da594d2f098e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00061.json?download=true",
+          "expected_bytes": 52885,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00062.json",
+          "bytes": 53991,
+          "sha256": "601b7f56cda8fdf68ffdbef509abf6525efe6950f84dc6bd78e63ef79d78b70e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00062.json?download=true",
+          "expected_bytes": 53991,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00063.json",
+          "bytes": 53402,
+          "sha256": "33ca3aed5b24365cea52e712f058d982fc40487fc08a05bef66d6ab1f9063899",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00063.json?download=true",
+          "expected_bytes": 53402,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00064.json",
+          "bytes": 54118,
+          "sha256": "a6feb0c3640668404ff12b5b3bb8259c34af2164cd9473c73d54896e3cf47669",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00064.json?download=true",
+          "expected_bytes": 54118,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00065.json",
+          "bytes": 51840,
+          "sha256": "24be8fd2492202c8219d4cd246d5cd5c14832eda6e546dbb4e2fd96c1dca1371",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00065.json?download=true",
+          "expected_bytes": 51840,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00066.json",
+          "bytes": 50365,
+          "sha256": "500517b7daf93d48a3b02d3265dcdf5eecacb83ae1b083b788fd20cbe17bdb4e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00066.json?download=true",
+          "expected_bytes": 50365,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00067.json",
+          "bytes": 53768,
+          "sha256": "3f407f3034ffb1b9a974c5559499f4035b82f45395de2c07b8c79993072f8eb7",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00067.json?download=true",
+          "expected_bytes": 53768,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00068.json",
+          "bytes": 52161,
+          "sha256": "b7d1c87db45de267f7ef46470c92369a46d5592a3c98a4ec219628e8facc8b5e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00068.json?download=true",
+          "expected_bytes": 52161,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00069.json",
+          "bytes": 53985,
+          "sha256": "e5877f7466a3af7532b819ab7174ed99dd475cea93105aaca969f211516ebecd",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00069.json?download=true",
+          "expected_bytes": 53985,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00070.json",
+          "bytes": 50721,
+          "sha256": "4ceb62b6184d8bda28780689cea3de9ebe1f09ad362d077f0eef1dd1976091e2",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00070.json?download=true",
+          "expected_bytes": 50721,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00071.json",
+          "bytes": 51202,
+          "sha256": "50dcb2389f0afd32117803959dad5c9c35df36c638ae0d856fcedae739ff32ce",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00071.json?download=true",
+          "expected_bytes": 51202,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00072.json",
+          "bytes": 50818,
+          "sha256": "89c2c6da7b15062ea2ebbe5d4114c0860b9912b23de135def4a3662013518572",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00072.json?download=true",
+          "expected_bytes": 50818,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00073.json",
+          "bytes": 55673,
+          "sha256": "296021abbbf9f4bbee2cc78f879d8de57aa7a10d45495461131048f4cd9b5008",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00073.json?download=true",
+          "expected_bytes": 55673,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00074.json",
+          "bytes": 55458,
+          "sha256": "30f20d12d147287d204035f386bec17c06e1fdfac18a23f9eef113dbe64f3c00",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00074.json?download=true",
+          "expected_bytes": 55458,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00075.json",
+          "bytes": 54568,
+          "sha256": "63d6b8e93ab74ae7ee4836ac556f3ee7977480d45e834486b452d7bf9fc0ca7d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00075.json?download=true",
+          "expected_bytes": 54568,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00076.json",
+          "bytes": 52945,
+          "sha256": "b3dfdb57dbb32ab4f00868bb25e654243cec2caf6296abe2d3bd1111ec84ade6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00076.json?download=true",
+          "expected_bytes": 52945,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00077.json",
+          "bytes": 53116,
+          "sha256": "4f44f294dbe69ad22cd3b4d2d033ea9e50bad5faba800bd37bbbe0b9ee9f3872",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00077.json?download=true",
+          "expected_bytes": 53116,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00078.json",
+          "bytes": 52264,
+          "sha256": "dc612c2b49a69807d1e49de5067011e0d8e677d988b1c7ad523ccadc7f77e814",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00078.json?download=true",
+          "expected_bytes": 52264,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00079.json",
+          "bytes": 51719,
+          "sha256": "5f96238160f9642ed28e6fdcb7bfd4345a02cc888e0054cd75ca6af08618ded7",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00079.json?download=true",
+          "expected_bytes": 51719,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00080.json",
+          "bytes": 52836,
+          "sha256": "ac34332320fa47190a31cd6505f3231a2bd2f801fba52f38de2b623497583f25",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00080.json?download=true",
+          "expected_bytes": 52836,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00081.json",
+          "bytes": 52788,
+          "sha256": "a7bf32196b3e6b8f03b1954194073171eb11c7fa19a6e46c11ae466facafe1e3",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00081.json?download=true",
+          "expected_bytes": 52788,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00082.json",
+          "bytes": 50322,
+          "sha256": "c98cdaedfd486d8f1d3e6edcbba24ef821c55dadf2af8ffe1dd8a10bbda9420f",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00082.json?download=true",
+          "expected_bytes": 50322,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00083.json",
+          "bytes": 53391,
+          "sha256": "a4979d0c0b6ad495496aa8823c82a21f3461c2f233c12b1a404c967c463c87cc",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00083.json?download=true",
+          "expected_bytes": 53391,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00084.json",
+          "bytes": 50820,
+          "sha256": "47e127eeec5adbc62271c7265d1abc95696eea74b4d474cd2ccafd4ef918364f",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00084.json?download=true",
+          "expected_bytes": 50820,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00085.json",
+          "bytes": 54057,
+          "sha256": "42e1b3c172f2dab0b6943ae9101e94fb8b57e9f464f74020c635949e3647d8e3",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00085.json?download=true",
+          "expected_bytes": 54057,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00086.json",
+          "bytes": 51164,
+          "sha256": "466f733e44d9ff2b73aa8063dfefc848b15628bbf039566201f757a83a042149",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00086.json?download=true",
+          "expected_bytes": 51164,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00087.json",
+          "bytes": 51497,
+          "sha256": "e24a10db7d5dde560deb6107baefaf62678a26043d19ab186eb3ab6f8205dca7",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00087.json?download=true",
+          "expected_bytes": 51497,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00088.json",
+          "bytes": 49765,
+          "sha256": "9fc880129fb928ec7f87ee9a2f9c844c04965f9611bd24effe49f16344bb6ac0",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00088.json?download=true",
+          "expected_bytes": 49765,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00089.json",
+          "bytes": 51784,
+          "sha256": "e96421815f3e2a9576b1a891521a3e2a47e09d614b3dbf73c45584b8330cfaba",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00089.json?download=true",
+          "expected_bytes": 51784,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00090.json",
+          "bytes": 50234,
+          "sha256": "f2fff8123039fab34cb5eb9fc5abc129d601d302bcb2454ad91cef538fe642b0",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00090.json?download=true",
+          "expected_bytes": 50234,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00091.json",
+          "bytes": 52703,
+          "sha256": "01c32dd291f20a2601b3b03c43633aabd4da2484892a05ea44280a9a46325348",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00091.json?download=true",
+          "expected_bytes": 52703,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00092.json",
+          "bytes": 51830,
+          "sha256": "63d005cce11520aff66d103ac0d495afc2811bee51ecd8e6f5d83aa67b574ba8",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00092.json?download=true",
+          "expected_bytes": 51830,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00093.json",
+          "bytes": 53382,
+          "sha256": "2af59cf2a0b82ce21db755b748eec23d4d70ae4e828e27a2f4cd4f3bad42ae54",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00093.json?download=true",
+          "expected_bytes": 53382,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00094.json",
+          "bytes": 51123,
+          "sha256": "4456b0048ebb76291a0ef42febed86ee83ab685b8ccc47b97736b396eaa85739",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00094.json?download=true",
+          "expected_bytes": 51123,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00095.json",
+          "bytes": 53167,
+          "sha256": "b2ce3650d2c3bc5d92023c44a0fb78407521afe7285728235e047bb4dc07a471",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00095.json?download=true",
+          "expected_bytes": 53167,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00096.json",
+          "bytes": 51161,
+          "sha256": "cf445264cb2affa4d558cdf0a22f781a9a819017250f3824d950b4397a990930",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00096.json?download=true",
+          "expected_bytes": 51161,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00097.json",
+          "bytes": 53765,
+          "sha256": "03a9807e297ed9c276d61f44890645323f83409ead058a267b8c28390d459a70",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00097.json?download=true",
+          "expected_bytes": 53765,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00098.json",
+          "bytes": 52502,
+          "sha256": "33ca8d289bbfd422b7280aed51b9fbf7faf3230c417a9bc4411190fe09535317",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00098.json?download=true",
+          "expected_bytes": 52502,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00099.json",
+          "bytes": 53116,
+          "sha256": "ff933223b401047393549079320a4efc200f6e05ff410f7777e0623820c82aa8",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00099.json?download=true",
+          "expected_bytes": 53116,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00100.json",
+          "bytes": 52489,
+          "sha256": "f65eed07b38a9f4dbab1cb8841c0bec1d9635af0770f227005f923f567c0c24a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type1/00100.json?download=true",
+          "expected_bytes": 52489,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00001.json",
+          "bytes": 66502,
+          "sha256": "b9cf476ccc27e9c13a801cdcb8d1f40c47eb0d1b9be9f2c0d0a28e05bf8d5792",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00001.json?download=true",
+          "expected_bytes": 66502,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00002.json",
+          "bytes": 69142,
+          "sha256": "e87d365e6ecd3b9aa80e704b1616cd80e05d427dfb3748bf5949af2b0ea7119e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00002.json?download=true",
+          "expected_bytes": 69142,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00003.json",
+          "bytes": 67395,
+          "sha256": "316158190f4ad9385d958b474f6a1afbca583fb144ccbb205052410b1beb653d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00003.json?download=true",
+          "expected_bytes": 67395,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00004.json",
+          "bytes": 64678,
+          "sha256": "f396177fd393c9d7d764e0564cb6925d5d9d478645dd5ba7b41e619706672c85",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00004.json?download=true",
+          "expected_bytes": 64678,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00005.json",
+          "bytes": 64900,
+          "sha256": "cce558143f136a00a5a0ccf86aff44c4971666b4a8c4289fea17f6314c64d3ff",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00005.json?download=true",
+          "expected_bytes": 64900,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00006.json",
+          "bytes": 65451,
+          "sha256": "1aa7b059d1aa0fa2aec1c89ccafec4c68ae5a3c44805e2c9c437c8dca1ad74d5",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00006.json?download=true",
+          "expected_bytes": 65451,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00007.json",
+          "bytes": 65909,
+          "sha256": "25c936fb0c03bccb9fc557ab071bd3a37b191eedd3400394ce6c8e65392be0dd",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00007.json?download=true",
+          "expected_bytes": 65909,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00008.json",
+          "bytes": 65849,
+          "sha256": "0a321e6cd06b8eea1eb4d9e8094cd03a7ce92a5006a16c0dd0dec6015e23f4f5",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00008.json?download=true",
+          "expected_bytes": 65849,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00009.json",
+          "bytes": 67855,
+          "sha256": "1021a3b25a1e8ccd3a30fe4d3f3106b1d1fe260eddcf62259b470b2a7ae96ca2",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00009.json?download=true",
+          "expected_bytes": 67855,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00010.json",
+          "bytes": 69570,
+          "sha256": "7ad7cd24b8a05be421e7a829fff27e6d1404c9c1ef8143271f96509d5b0dae3d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00010.json?download=true",
+          "expected_bytes": 69570,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00011.json",
+          "bytes": 65400,
+          "sha256": "8a332f5de3bac0449486f5e38669b4cdf47f74232bcc7a3166b811ece6f85598",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00011.json?download=true",
+          "expected_bytes": 65400,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00012.json",
+          "bytes": 66731,
+          "sha256": "5339cfc87248977409e14f973a4dd8c88de20e7fff96d985c92622146a39790b",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00012.json?download=true",
+          "expected_bytes": 66731,
+          "complete": true,
+          "resumed_existing": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00013.json",
+          "bytes": 70697,
+          "sha256": "bc3f0dd4072f874f9cfb096b53c1e740519abd3915c384279c7117e365c615e2",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00013.json?download=true",
+          "expected_bytes": 70697,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00014.json",
+          "bytes": 65986,
+          "sha256": "23c61e78e7fbad6539d3b3ed318e7aa045e7d4bb9eae0bbc658883f1e5890494",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00014.json?download=true",
+          "expected_bytes": 65986,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00015.json",
+          "bytes": 65228,
+          "sha256": "8caf1f88d67575f8201b6508e77851da406cadcc5ba0a38c69aa8926026ab290",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00015.json?download=true",
+          "expected_bytes": 65228,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00016.json",
+          "bytes": 67911,
+          "sha256": "8b1da3bb450394970caff77b9ee3280d530ea3f87250fa6f5c433aea73f94411",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00016.json?download=true",
+          "expected_bytes": 67911,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00017.json",
+          "bytes": 65563,
+          "sha256": "4213e64d1b20867e7b28cdb2d55d2a7a2728a0850c488910a9f4fe938753b1f0",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00017.json?download=true",
+          "expected_bytes": 65563,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00018.json",
+          "bytes": 65018,
+          "sha256": "1b08c076b130a88656cf9fb3634f315aceb6b8545026b5892109d52d530de5d7",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00018.json?download=true",
+          "expected_bytes": 65018,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00019.json",
+          "bytes": 68844,
+          "sha256": "6f1b6c4d98b561d762b7350131a3072e5fc531598189e5aa9682ff5d66cbf337",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00019.json?download=true",
+          "expected_bytes": 68844,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00020.json",
+          "bytes": 67783,
+          "sha256": "b4d6a8b04463851e8ff73eac6228200195d84d68a7048b4069943cb2c1a0a624",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00020.json?download=true",
+          "expected_bytes": 67783,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00021.json",
+          "bytes": 68796,
+          "sha256": "c06db0c8c448369728688aa287b1234869b96f038e9f969e23387959bcea02d3",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00021.json?download=true",
+          "expected_bytes": 68796,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00022.json",
+          "bytes": 66293,
+          "sha256": "f4d269d7e3941fc6d937ee251a3b7cfffce7fdaf9335cb1584d41e3dfde75000",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00022.json?download=true",
+          "expected_bytes": 66293,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00023.json",
+          "bytes": 64961,
+          "sha256": "43cbe760aa84d2de9b96464029399eaf2324251251dae024f5fd34b73983f6bc",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00023.json?download=true",
+          "expected_bytes": 64961,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00024.json",
+          "bytes": 67232,
+          "sha256": "4ceb1bd12037c25da9a5f902fa1ce73db637552942e492b97dd3d3fa7670f5ee",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00024.json?download=true",
+          "expected_bytes": 67232,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00025.json",
+          "bytes": 67139,
+          "sha256": "f3036567efcb7bc66d5dbb8c2f02a813aeca599baaf7505de84aa7c7efb6c971",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00025.json?download=true",
+          "expected_bytes": 67139,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00026.json",
+          "bytes": 69526,
+          "sha256": "24fdeaea220fd144b9b06273377372b054a65c8ca735ca83289cdea8d20bbe1b",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00026.json?download=true",
+          "expected_bytes": 69526,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00027.json",
+          "bytes": 65367,
+          "sha256": "e2601d2e5a58fb59d672363d11cb50c13da37ac27d813069609817baeaf7d0f3",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00027.json?download=true",
+          "expected_bytes": 65367,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00028.json",
+          "bytes": 64760,
+          "sha256": "b6484a92aec7770be55091488cd590ce7584dde82c3e6c1c3b6db134a782d742",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00028.json?download=true",
+          "expected_bytes": 64760,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00029.json",
+          "bytes": 65411,
+          "sha256": "97d106707a704bbd8ff9dfd0155ca84cbfca7fa399bd5771c048bc77c9f7cf16",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00029.json?download=true",
+          "expected_bytes": 65411,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00030.json",
+          "bytes": 67333,
+          "sha256": "79fe8ae1aed5cb3ddd5d45458940df97855d19b41534ec30817b1ab2ee8a6d10",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00030.json?download=true",
+          "expected_bytes": 67333,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00031.json",
+          "bytes": 68940,
+          "sha256": "5c3b37c5ea8f713e6811e7b7b031d9fc86c9b8100ed3158a375b532a7081c0e3",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00031.json?download=true",
+          "expected_bytes": 68940,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00032.json",
+          "bytes": 64503,
+          "sha256": "29f0a66f9e57095ce6653a9413d295d17a2cce9746e62312fe1816e70f51f6e6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00032.json?download=true",
+          "expected_bytes": 64503,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00033.json",
+          "bytes": 64838,
+          "sha256": "3d10eee3d370e93648832ef68ebe654fe5b598386bc79f120c9d918cef8a7401",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00033.json?download=true",
+          "expected_bytes": 64838,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00034.json",
+          "bytes": 66921,
+          "sha256": "1cef7d85174713565b406be2b7dfc9e964b651dac6351865380c0351f5608702",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00034.json?download=true",
+          "expected_bytes": 66921,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00035.json",
+          "bytes": 68905,
+          "sha256": "4b9f7da97a2398ed2358dcd0aae8213ef4b761c86ec99e0bfe078a5c4c507fdb",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00035.json?download=true",
+          "expected_bytes": 68905,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00036.json",
+          "bytes": 69879,
+          "sha256": "f049127215518edebd9bc3ffe618cae7a91e4d591657a97af2a03a20d40e28d6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00036.json?download=true",
+          "expected_bytes": 69879,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00037.json",
+          "bytes": 69514,
+          "sha256": "b97875eb4b82b01d542190c6fd7de93310ab09a79690365d2d6fd716174e2ecc",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00037.json?download=true",
+          "expected_bytes": 69514,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00038.json",
+          "bytes": 68488,
+          "sha256": "590aa30601bf7192210ee7c18072955018dc3367ea2126296a83474ad0c73676",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00038.json?download=true",
+          "expected_bytes": 68488,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00039.json",
+          "bytes": 69810,
+          "sha256": "0985be5ed6bcb16ed5863aabe64b33072922d705727ec2e97e54db7c368599fe",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00039.json?download=true",
+          "expected_bytes": 69810,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00040.json",
+          "bytes": 67589,
+          "sha256": "6aaacf0ee86d6b6410ff2a002ef9e2da0b5fa7e92040a330ade62c41aec2ee18",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00040.json?download=true",
+          "expected_bytes": 67589,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00041.json",
+          "bytes": 66258,
+          "sha256": "60bc52160e2ca84fa6c22a0eb515b1df03389922bdb66f96507f0c0018a8173c",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00041.json?download=true",
+          "expected_bytes": 66258,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00042.json",
+          "bytes": 65463,
+          "sha256": "a87cae3c92ca465cf89c6c9e9de036a4e4e941b250cd6fec5d89d399abe8ed5e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00042.json?download=true",
+          "expected_bytes": 65463,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00043.json",
+          "bytes": 66184,
+          "sha256": "3352c1bd92cacfbbea3b39a1b9e7b917fc4f929e0b5635fda898fe1fcdb3801b",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00043.json?download=true",
+          "expected_bytes": 66184,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00044.json",
+          "bytes": 68962,
+          "sha256": "b2200c86e793f0f73f00d04d354ff4d74759ed83ddbe1dc247ffe9c5512d6a61",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00044.json?download=true",
+          "expected_bytes": 68962,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00045.json",
+          "bytes": 65736,
+          "sha256": "03b736478c982f6a95b88457a7fb45b430a110bc84ef0c79fd6fd9766ad5d532",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00045.json?download=true",
+          "expected_bytes": 65736,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00046.json",
+          "bytes": 68645,
+          "sha256": "fed8da2b15c4daa2f7d6eabe8cb4ba660daaf361ddb45d78e6f3b971fb860105",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00046.json?download=true",
+          "expected_bytes": 68645,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00047.json",
+          "bytes": 64837,
+          "sha256": "5794c0c91dfd6cae0e82cb764b1db81ba6f8c1367dbc863c2d3dbec652b2e068",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00047.json?download=true",
+          "expected_bytes": 64837,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00048.json",
+          "bytes": 65170,
+          "sha256": "dda4fad82d0a30c96a7fc1490e8f238842daa017b99ec8c6179d4a42fd736678",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00048.json?download=true",
+          "expected_bytes": 65170,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00049.json",
+          "bytes": 64070,
+          "sha256": "c6c256facdbc1d92e9ea1290681b90e9e0090407217315b17869bb8876fad23d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00049.json?download=true",
+          "expected_bytes": 64070,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00050.json",
+          "bytes": 64642,
+          "sha256": "a20c785e64fcb1fd1a404a0a815777c9f46c7623c2bd787f1e620f030f6d471a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00050.json?download=true",
+          "expected_bytes": 64642,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00051.json",
+          "bytes": 66745,
+          "sha256": "1a48628b2d138ea3a54b5a9f9e388e7c6a492621373b7bc1646cdf17c080d455",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00051.json?download=true",
+          "expected_bytes": 66745,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00052.json",
+          "bytes": 66426,
+          "sha256": "d5537c4ccee1edb19bc7b1be2ee4dd1c9a47a2d1bf293195827ff5a07439eb48",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00052.json?download=true",
+          "expected_bytes": 66426,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00053.json",
+          "bytes": 67020,
+          "sha256": "c5d1734f89398e3043c14709c72f5348802fa759a331ce6db0b5a6f1c4a5b74c",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00053.json?download=true",
+          "expected_bytes": 67020,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00054.json",
+          "bytes": 65976,
+          "sha256": "e33fe8addf7ab5315cb2321a0b7b0207880eab7acc30e1efac58a13e2f7e74db",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00054.json?download=true",
+          "expected_bytes": 65976,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00055.json",
+          "bytes": 69431,
+          "sha256": "2baf85d0432c9fb4c16ac49e6c8c6caee9ca7dd95e8d95e6d2be251f3538289d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00055.json?download=true",
+          "expected_bytes": 69431,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00056.json",
+          "bytes": 71275,
+          "sha256": "5003ded02f494c8db3f995658be3ed648861f30d5b8dc14c5f871f28ca570f16",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00056.json?download=true",
+          "expected_bytes": 71275,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00057.json",
+          "bytes": 71174,
+          "sha256": "1942b5f45cf23e643e8feb6aca2c55e567cba9d4e222cb0c360eead330537df0",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00057.json?download=true",
+          "expected_bytes": 71174,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00058.json",
+          "bytes": 64621,
+          "sha256": "5f171ace1468913324b6943a15cf470f69bba9b526e3d2111f836927bbd0ddb4",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00058.json?download=true",
+          "expected_bytes": 64621,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00059.json",
+          "bytes": 67694,
+          "sha256": "e6a9b17db48e0f9623c838ae39c03eb8ddcf159497c55b976c154896c33715fb",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00059.json?download=true",
+          "expected_bytes": 67694,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00060.json",
+          "bytes": 63788,
+          "sha256": "432ead2759fcdfb8169c940e35e4a6e4b407b4d7f60219cea4ddecb62c6813a6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00060.json?download=true",
+          "expected_bytes": 63788,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00061.json",
+          "bytes": 64032,
+          "sha256": "37dc2d66b5de1b2c01532fdd17c6ccb978b9e7581f2f6c4bb4f265bedc272140",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00061.json?download=true",
+          "expected_bytes": 64032,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00062.json",
+          "bytes": 66221,
+          "sha256": "9369729ebabcb33cac148d7d5e44a5f73004dd8b788de78ac9e5a5a0e8367805",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00062.json?download=true",
+          "expected_bytes": 66221,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00063.json",
+          "bytes": 67868,
+          "sha256": "236f6306d911074bb591744c86d5bd5ce425c6953144c4e9f925a034076bb658",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00063.json?download=true",
+          "expected_bytes": 67868,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00064.json",
+          "bytes": 67124,
+          "sha256": "3494d53be1a35766c03ee5e9da004368508d6cd590a07a7f35a9466cda80acb8",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00064.json?download=true",
+          "expected_bytes": 67124,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00065.json",
+          "bytes": 66571,
+          "sha256": "ef91e07de61f53bd9b9b03faa80baa2be99f718f5d714211d2c5ac11490fbc9c",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00065.json?download=true",
+          "expected_bytes": 66571,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00066.json",
+          "bytes": 68595,
+          "sha256": "3302434e7f59997d71fa2ca02a0c1cc4179dcaf2ee0abd31109ba159e463b596",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00066.json?download=true",
+          "expected_bytes": 68595,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00067.json",
+          "bytes": 70497,
+          "sha256": "adac2bfc873f7f4418660b66dc1d46deaf6aa0f7c56083c447320477b792f57c",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00067.json?download=true",
+          "expected_bytes": 70497,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00068.json",
+          "bytes": 66192,
+          "sha256": "654594a2be35f2209478a46cf6f480eda3e13eaca531cb79b9a7a9831e52b490",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00068.json?download=true",
+          "expected_bytes": 66192,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00069.json",
+          "bytes": 68301,
+          "sha256": "37ee1b36dedc4ff0ea6aa89a25b16ddd3ce71595310657086862dd2b00b4f5d5",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00069.json?download=true",
+          "expected_bytes": 68301,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00070.json",
+          "bytes": 68928,
+          "sha256": "edd5e6e8b65c20c89cd14ac288049b4fbb7805b00d24082e725b804418807158",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00070.json?download=true",
+          "expected_bytes": 68928,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00071.json",
+          "bytes": 68803,
+          "sha256": "4388138da4c7491cd4f73305105da99db4a256d957b206a5973e69ab19815c9f",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00071.json?download=true",
+          "expected_bytes": 68803,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00072.json",
+          "bytes": 67625,
+          "sha256": "7b7187f9047f7a25633d208fd4cd54ff79eb75a150b9e1df5446cef70dff2a69",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00072.json?download=true",
+          "expected_bytes": 67625,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00073.json",
+          "bytes": 67096,
+          "sha256": "1d66756af358405b663d9fade9d962bb992eabd868b7dee165558bcd77bcfdfc",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00073.json?download=true",
+          "expected_bytes": 67096,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00074.json",
+          "bytes": 67017,
+          "sha256": "1ed628e2acdf024a154f7a13ba047ab9ab26ed4177c90052d74657c9f0355174",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00074.json?download=true",
+          "expected_bytes": 67017,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00075.json",
+          "bytes": 65428,
+          "sha256": "1dd84035cd028674544188adbb71244572555ee31d3e0c609f0f958740faf04a",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00075.json?download=true",
+          "expected_bytes": 65428,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00076.json",
+          "bytes": 64809,
+          "sha256": "4d6d187b86c85dec02b717571a6f6f343a11a4d094f98972ed05877d6fb312b7",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00076.json?download=true",
+          "expected_bytes": 64809,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00077.json",
+          "bytes": 65077,
+          "sha256": "94bfe4314834f815a2e3d3a3750f35a47df06c4de1302664669ea02030c4de1c",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00077.json?download=true",
+          "expected_bytes": 65077,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00078.json",
+          "bytes": 65707,
+          "sha256": "9ba35c64ad1c35ce621bd62f807104f1e33ce4f288b43a5820a470bb00b90f62",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00078.json?download=true",
+          "expected_bytes": 65707,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00079.json",
+          "bytes": 67104,
+          "sha256": "3a48535b02c5fead9c92d810d5a2fc60f4e154138df0c1a7d2872164c5caa884",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00079.json?download=true",
+          "expected_bytes": 67104,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00080.json",
+          "bytes": 67693,
+          "sha256": "e000436db6cf0307add97e119759aa96b3fd508e8583b6fe2b2e3a8af69ad69e",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00080.json?download=true",
+          "expected_bytes": 67693,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00081.json",
+          "bytes": 65858,
+          "sha256": "97d5a5e9aaf51927e23d13db476580f2e24a15db0e2e7b0d71e2e71da9839254",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00081.json?download=true",
+          "expected_bytes": 65858,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00082.json",
+          "bytes": 67296,
+          "sha256": "ad1c39f37003ec4ec7e51f91c274df7a98324d176b6d30f2daa227bf3b47e896",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00082.json?download=true",
+          "expected_bytes": 67296,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00083.json",
+          "bytes": 66595,
+          "sha256": "3b1f8f86886eef9b744e11a99172ef46ce2670420153cd9263c1649ed9c65087",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00083.json?download=true",
+          "expected_bytes": 66595,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00084.json",
+          "bytes": 65437,
+          "sha256": "1a678817167ee9bc8e4be0b72d82eb18205b63aea5555ed0806d1937be51e7a1",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00084.json?download=true",
+          "expected_bytes": 65437,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00085.json",
+          "bytes": 64937,
+          "sha256": "fea638cc816a616b90d5cdfafea2135f0e7332fd4a04a9960ef772fe0a5345b2",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00085.json?download=true",
+          "expected_bytes": 64937,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00086.json",
+          "bytes": 68314,
+          "sha256": "7b4cd9d05f2a6d5aeec3342f11a0dc78b773dbef9d993993b7c6ebd145f9c3b5",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00086.json?download=true",
+          "expected_bytes": 68314,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00087.json",
+          "bytes": 64777,
+          "sha256": "a1c4a992d0ac07082133ba2f2fba67beb327a0ada79e04514db9b23a8a69860d",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00087.json?download=true",
+          "expected_bytes": 64777,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00088.json",
+          "bytes": 65228,
+          "sha256": "1ac74d3b90db22ae52b6a8c5d51fe34db6b6d6faf6b54a8db2c9b54e17b2b9a9",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00088.json?download=true",
+          "expected_bytes": 65228,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00089.json",
+          "bytes": 65349,
+          "sha256": "aec78cea8c53dfed2004bf5504afb774286f5c61693469ecc0ac94c50f0f03c1",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00089.json?download=true",
+          "expected_bytes": 65349,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00090.json",
+          "bytes": 66195,
+          "sha256": "8e736428fd9f4a9fa5662cb74ea8762f48f38c6b601f650ef844e6514537ff1f",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00090.json?download=true",
+          "expected_bytes": 66195,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00091.json",
+          "bytes": 68791,
+          "sha256": "081eb35753d072c0602cb6858a921f796bf2322f5859d6ee26a00f27e341441f",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00091.json?download=true",
+          "expected_bytes": 68791,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00092.json",
+          "bytes": 67089,
+          "sha256": "2073f13fa966fae48ebb487bf2f8d3f5dcc2ab83978dcf8577667a3220bc46d8",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00092.json?download=true",
+          "expected_bytes": 67089,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00093.json",
+          "bytes": 64620,
+          "sha256": "bfed2ba1ef2ad1b671035eb80d4c7af950467e5dcf92d71f73fc378ec615c0cf",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00093.json?download=true",
+          "expected_bytes": 64620,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00094.json",
+          "bytes": 69487,
+          "sha256": "f51506f076c23debb3a1be369a77b383daeea5da50a2ea81ec16a3515d38c680",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00094.json?download=true",
+          "expected_bytes": 69487,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00095.json",
+          "bytes": 63663,
+          "sha256": "021567757de15ca23d095736ba77420ec7c076391dc033b689096691388ceed9",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00095.json?download=true",
+          "expected_bytes": 63663,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00096.json",
+          "bytes": 64555,
+          "sha256": "a908f892542d722cdecfc6113abc4ef20a809a3deb676ea126b3a68030ba8f1b",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00096.json?download=true",
+          "expected_bytes": 64555,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00097.json",
+          "bytes": 66265,
+          "sha256": "6f091b6ad992cd575505c602888d260131d049a896e489d8c348c8d7f47764fa",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00097.json?download=true",
+          "expected_bytes": 66265,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00098.json",
+          "bytes": 69542,
+          "sha256": "dc3e5c7df2af6fbca44ec50b8df29b91e2cb24be28638e94a02b8b6552f68fc6",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00098.json?download=true",
+          "expected_bytes": 69542,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00099.json",
+          "bytes": 67013,
+          "sha256": "289d283b344d5a218fa5a76a9eb4bf82660a22f8971623128bfb54d17c7db52c",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00099.json?download=true",
+          "expected_bytes": 67013,
+          "complete": true
+        },
+        {
+          "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00100.json",
+          "bytes": 68608,
+          "sha256": "d9f826ead7df151d88a122b90925716fe1a7febc06653e37b2991228525ec5ce",
+          "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements/resolve/e921370fcd61cdeeb25a55fa34e476dfabf18be8/train/India_Bank_Statement_Digital_Type2/00100.json?download=true",
+          "expected_bytes": 68608,
+          "complete": true
+        }
+      ],
+      "errors": [],
+      "source_tree_files": 802,
+      "source_tree_bytes": 1369410508
+    },
+    {
+      "repo": "TARizvi/indian-bank-txn-parsing",
+      "revision": "f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21",
+      "expected_files": 6,
+      "files": [
+        {
+          "path": "data/external/tarizvi_bank_parsing/raw/README.md",
+          "bytes": 1637,
+          "sha256": "81efca617131721bbfc07ae47782ed5b5d377b9887e2cce60f63288dc42ea24b",
+          "url": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing/resolve/f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21/README.md?download=true",
+          "expected_bytes": 1637,
+          "complete": true
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/raw/dataset_summary.json",
+          "bytes": 2344,
+          "sha256": "344ae365ed08d34b45c9c9de25021b9e312b8051fea0a6226589bf73df028cdf",
+          "url": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing/resolve/f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21/dataset_summary.json?download=true",
+          "expected_bytes": 2344,
+          "complete": true
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/raw/test_id.jsonl",
+          "bytes": 246753,
+          "sha256": "45e986886491a443dda56ab6ec677b4341efb376aa620a20e4f7362bd52a0ad3",
+          "url": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing/resolve/f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21/test_id.jsonl?download=true",
+          "expected_bytes": 246753,
+          "complete": true
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/raw/test_ood.jsonl",
+          "bytes": 249291,
+          "sha256": "c59860b9fd89a0315a757f10957773da0d87a5cd0b8215cef07b355d06060e7a",
+          "url": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing/resolve/f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21/test_ood.jsonl?download=true",
+          "expected_bytes": 249291,
+          "complete": true
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/raw/train.jsonl",
+          "bytes": 2461126,
+          "sha256": "fa4f398393485df39689e600310736fb2b68cec7e00ecfe0691c7678e1c11755",
+          "url": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing/resolve/f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21/train.jsonl?download=true",
+          "expected_bytes": 2461126,
+          "complete": true
+        },
+        {
+          "path": "data/external/tarizvi_bank_parsing/raw/val.jsonl",
+          "bytes": 146391,
+          "sha256": "5dfcd51901e8730331ee13877533c8704a7a3ac10aeebc9b8cf70abc4fa281eb",
+          "url": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing/resolve/f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21/val.jsonl?download=true",
+          "expected_bytes": 146391,
+          "complete": true
+        }
+      ],
+      "errors": [],
+      "source_tree_files": 7,
+      "source_tree_bytes": 3110046
+    },
+    {
+      "source": "SikhoNow",
+      "url": "https://sikhonow.in/datasets/upi-transactions.csv",
+      "files": [
+        {
+          "path": "data/external/sikhonow_upi/raw/upi-transactions.csv",
+          "bytes": 287969,
+          "sha256": "6bee4d62dff3e88fecb505cb8fbd025fa29cf2a2df7db01e97794520d3aec3d4",
+          "url": "https://sikhonow.in/datasets/upi-transactions.csv",
+          "expected_bytes": null,
+          "complete": true
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "offline_inventory": {
+    "files": 216,
+    "bytes": 57539592,
+    "entries": [
+      {
+        "path": "data/external/agami_bank_statements/README.md",
+        "bytes": 716,
+        "sha256": "920c1f29a382246609bc0b7eef999d9b7bc59ef7404b006ce510a47a4cb90f1a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/processed/transactions.jsonl",
+        "bytes": 32438159,
+        "sha256": "53b65b67d3ebdb5b1d9f28a0c78df4d585972cab117fd9d5741692c227ca043c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00001.json",
+        "bytes": 52412,
+        "sha256": "9855f814e9e2c8bd1821b022598b804e455b3e701b99de6112c04c2872633fa2"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00002.json",
+        "bytes": 52251,
+        "sha256": "8308087b111cb2ea36ae3e5e5154e20103e67f5803d2249e741a6db9305df1ed"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00003.json",
+        "bytes": 51249,
+        "sha256": "1aad5c48145147fef1d560801a2beb4bbf63cdf55171525172fadd5b7c89f0e2"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00004.json",
+        "bytes": 50363,
+        "sha256": "b01454fb787d540d3363483c6ae9ffede35f431de4653718e5b4b3837c17c8eb"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00005.json",
+        "bytes": 55039,
+        "sha256": "bdd7e5f01f7db64dfc0037a8b37cf2c75607ccbda21dbc0911672582e2e81dd4"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00006.json",
+        "bytes": 51368,
+        "sha256": "7701007fe2e8218e470816e2fd6047fc457712df88662eaeefb8dea766a2b386"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00007.json",
+        "bytes": 52328,
+        "sha256": "feecd3618bb3ea15a6a85fc12f56d302feff8b629ee3b950ed91328a691ec102"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00008.json",
+        "bytes": 53597,
+        "sha256": "97ffa857162a5449571592a00deb64e5a50f89f8cb8b613fef4c914f7aca3dbe"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00009.json",
+        "bytes": 50997,
+        "sha256": "70457d285ad5f77fbbbcae92ea59ba1b2be8b74b14f71e036fc14ac87a9e08bf"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00010.json",
+        "bytes": 54131,
+        "sha256": "d10c0d4122cab3b510916e84d3f590e4564387e2433555dcab6413d0daeb4dd4"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00011.json",
+        "bytes": 51438,
+        "sha256": "e1c87ec50235d2be6e2b0fdb44b262e2105e5589c8f3aa59e95f330f00a8479d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00012.json",
+        "bytes": 53450,
+        "sha256": "600294479b3e444833146dcbac0d459bdcadf4b942775e86ecb96f770a4ab52b"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00013.json",
+        "bytes": 50641,
+        "sha256": "2a1de8fe966f0e676ab18fba69dca828cc922cedc6e8028d2d0b2a1e6952de9f"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00014.json",
+        "bytes": 51544,
+        "sha256": "a174a4e0891c286b86ec394e7ad6f3a94ff9c284e317af9c805153f9431a40de"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00015.json",
+        "bytes": 53452,
+        "sha256": "4f1409cb9e32d1b13945d4fb7fc8c5144c8ca144760b14e437142ac7e40b582d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00016.json",
+        "bytes": 51442,
+        "sha256": "e94315d45ef643e6bfb6fbb8a4686a1c0d48c6f3c8e35a108aea74436110e16f"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00017.json",
+        "bytes": 52122,
+        "sha256": "384123911180ebb92e89cd7bdbd00efbf18988691a88d2d2ad91b0608f5abafd"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00018.json",
+        "bytes": 54037,
+        "sha256": "e3606210e9838795bc3be0228531a7d85166ea5b227ce6aa763b237fff14bd2b"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00019.json",
+        "bytes": 53533,
+        "sha256": "ca1fa04de001079fbf5670dad3072297a0ba662c9242533a5aeb8865801c9f73"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00020.json",
+        "bytes": 50521,
+        "sha256": "eda2fd8b6d4fb8839e3f3fe56926e56832f06288ae9c2ad293a75bebf13fb5d0"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00021.json",
+        "bytes": 55180,
+        "sha256": "45369b83fd45f54138f0996ab0560972c6a9e9973b4e0ed09bb30eb5c234f720"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00022.json",
+        "bytes": 54679,
+        "sha256": "a7bddfe8d01b5d7aa26f465a52a700751b4ef979f4cc5689d2e9ff6934ca5cd2"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00023.json",
+        "bytes": 51844,
+        "sha256": "26741f8bb7af172209e7888a16f73da6926f5177cb80e40c88231fabbbeb3ed9"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00024.json",
+        "bytes": 52830,
+        "sha256": "b0fab389931f3872d558fcadf17b0fd9e352cbad57f23dc83b5e1f672f14a8f6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00025.json",
+        "bytes": 50609,
+        "sha256": "5024c3cf32f5a063016d6ba8478687202cef3342feb1aa88759412bf19fa7239"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00026.json",
+        "bytes": 51469,
+        "sha256": "fe94133779a32b150d5d77445e85cd2612afb85f1e2ee0b7e46eb56d9819ca8a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00027.json",
+        "bytes": 51773,
+        "sha256": "3751b5f47d4fe3b83b96443a50a1373147c273be4c700826530c4abbb52a9cca"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00028.json",
+        "bytes": 53568,
+        "sha256": "0c6127f4e941985a767dd85c134e0c115ddb484e57d11fe7e2f28383b569a5c5"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00029.json",
+        "bytes": 51643,
+        "sha256": "0e54739f7de769ee1b72b8cf5f3e00902b2c7b876bf0c87a2cab010362534642"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00030.json",
+        "bytes": 50950,
+        "sha256": "3659be7ef0774ae5d0c227a1dadaff9ac1dc410c78c2e594e370814db94fa9ca"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00031.json",
+        "bytes": 55397,
+        "sha256": "461c25a7861f1ea56f45a858a2229be521d80612a4f1a3a07c9bf609fc9c681e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00032.json",
+        "bytes": 51887,
+        "sha256": "4217ed7eff72342ec7917e11090fb853fb75b2eeca7ad953d366836b40bb2a85"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00033.json",
+        "bytes": 53202,
+        "sha256": "a6e83f8515d8ce1b72f57bb2e75162f191d74a0eb463859763a019420ed6f7a8"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00034.json",
+        "bytes": 53632,
+        "sha256": "4e85103f6595a54bcc6585e308bd694379e6f3087a1d33e48f5bbf06e83d2c74"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00035.json",
+        "bytes": 49924,
+        "sha256": "a86868bd49f202f53f928f9017683da5a9542b17bd67e6bf62ac71a7a84ec20a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00036.json",
+        "bytes": 53247,
+        "sha256": "5af1dbea2355545f30e481879a27a99db6cecbeebb0da7dd0c9dcfc4c8f01ecf"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00037.json",
+        "bytes": 51040,
+        "sha256": "dbfbcbb505ec30586c1aec8d66df4df881552db45cec691e26f5d9017c6cacd6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00038.json",
+        "bytes": 54322,
+        "sha256": "1831afd93dc71c67fc939fa89ce0e93e64bd44b4200176a816aba5bf8947ef18"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00039.json",
+        "bytes": 52718,
+        "sha256": "03a5dc33c32f8ca50aaf5903fe4f636a28bd0c6a4e0f016baf0368f4bdd2a33c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00040.json",
+        "bytes": 52696,
+        "sha256": "1c7ed32a81147952822378a05c6d4936c868964159ff76f12de32a51e7447e31"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00041.json",
+        "bytes": 52519,
+        "sha256": "a1832611cf6ccfa50fedb035cef38941fc574a35f705292153d161758e3f02ca"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00042.json",
+        "bytes": 52440,
+        "sha256": "57ce76a2137ddc3efbec216af54fb3aa3d83b764a9bde8712abbec87696ca633"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00043.json",
+        "bytes": 52731,
+        "sha256": "dcf0b1baa49ce6de8a29b3732170d4411db96312b6aa4f76dde06904b660414a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00044.json",
+        "bytes": 50299,
+        "sha256": "83150097f5d4556ad8dbc5b2f3d373bea2d3f1262bb65a304459bb0f5566fcef"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00045.json",
+        "bytes": 52300,
+        "sha256": "64418dd611c2d2ecdced60e5760d6d5bc73447aab92195b7741e985bddd61a89"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00046.json",
+        "bytes": 53298,
+        "sha256": "c15ef641b7f54e897cfcaab9f79b09cd3ebebb04aa133a93d7c22caf7fdbcd3b"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00047.json",
+        "bytes": 51321,
+        "sha256": "01742703acdf8da0ccdeb0b1aa2794f88cb32faad36a5f74fecb1892165d3ffa"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00048.json",
+        "bytes": 51579,
+        "sha256": "f05e627afa1db89442217301cbdbebf60a3d322995370977e87f8896f1882b22"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00049.json",
+        "bytes": 51149,
+        "sha256": "06e966b97addfa9199d22e16693d7c340aeb43599cd706a62bc31347a36b93db"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00050.json",
+        "bytes": 52631,
+        "sha256": "002ac4fd1b42aa2095be60bb2cee39564e79d1f973d2fa640dfe0eba779548d0"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00051.json",
+        "bytes": 52703,
+        "sha256": "9d1f0c93552896bd9ffadb80b80be92c0ae35efdf2228165338ce189e9ca685a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00052.json",
+        "bytes": 51619,
+        "sha256": "cb5094426db8744472d536479f2cc5ae70e14f2528e08c5488c9def99ac54a46"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00053.json",
+        "bytes": 54419,
+        "sha256": "a3dd6b78f3daa04855db4890bf52e16d858e4ae73ac999c5738caf8bc3769321"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00054.json",
+        "bytes": 53182,
+        "sha256": "be9d31090679ec334f9e5f98b320838ef6567235786ea2b3cb89156be133c779"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00055.json",
+        "bytes": 54557,
+        "sha256": "692d7b6dfb880410c188ca1f57eccf9fcf018b0739244cad086319ee12df3c8a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00056.json",
+        "bytes": 50376,
+        "sha256": "63f0006c95dce54501d524b0130db92b48fe33c472c406bc28d2405fe6d3f7af"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00057.json",
+        "bytes": 53273,
+        "sha256": "7bd6f67f4d748bef5100c89986d5f1d84477b583284b8fc82664bcd673d05ee6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00058.json",
+        "bytes": 50790,
+        "sha256": "ecddb2b5de853700541ab1ab2ff70e25b61fa17af4acd0f9bd0e21ec5c46a35d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00059.json",
+        "bytes": 52048,
+        "sha256": "035e054c49cc900f8c4e3b9c841aae41e75c93c8bf354fecfc5434569af7a571"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00060.json",
+        "bytes": 55361,
+        "sha256": "0be3f2b60423250b78da36739f463d8eb441c45b8abf3918e13341fcf6410d42"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00061.json",
+        "bytes": 52885,
+        "sha256": "bee77c59912a8d120b05818ee95a77b85ba1fe0db8b8d951c777da594d2f098e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00062.json",
+        "bytes": 53991,
+        "sha256": "601b7f56cda8fdf68ffdbef509abf6525efe6950f84dc6bd78e63ef79d78b70e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00063.json",
+        "bytes": 53402,
+        "sha256": "33ca3aed5b24365cea52e712f058d982fc40487fc08a05bef66d6ab1f9063899"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00064.json",
+        "bytes": 54118,
+        "sha256": "a6feb0c3640668404ff12b5b3bb8259c34af2164cd9473c73d54896e3cf47669"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00065.json",
+        "bytes": 51840,
+        "sha256": "24be8fd2492202c8219d4cd246d5cd5c14832eda6e546dbb4e2fd96c1dca1371"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00066.json",
+        "bytes": 50365,
+        "sha256": "500517b7daf93d48a3b02d3265dcdf5eecacb83ae1b083b788fd20cbe17bdb4e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00067.json",
+        "bytes": 53768,
+        "sha256": "3f407f3034ffb1b9a974c5559499f4035b82f45395de2c07b8c79993072f8eb7"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00068.json",
+        "bytes": 52161,
+        "sha256": "b7d1c87db45de267f7ef46470c92369a46d5592a3c98a4ec219628e8facc8b5e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00069.json",
+        "bytes": 53985,
+        "sha256": "e5877f7466a3af7532b819ab7174ed99dd475cea93105aaca969f211516ebecd"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00070.json",
+        "bytes": 50721,
+        "sha256": "4ceb62b6184d8bda28780689cea3de9ebe1f09ad362d077f0eef1dd1976091e2"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00071.json",
+        "bytes": 51202,
+        "sha256": "50dcb2389f0afd32117803959dad5c9c35df36c638ae0d856fcedae739ff32ce"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00072.json",
+        "bytes": 50818,
+        "sha256": "89c2c6da7b15062ea2ebbe5d4114c0860b9912b23de135def4a3662013518572"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00073.json",
+        "bytes": 55673,
+        "sha256": "296021abbbf9f4bbee2cc78f879d8de57aa7a10d45495461131048f4cd9b5008"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00074.json",
+        "bytes": 55458,
+        "sha256": "30f20d12d147287d204035f386bec17c06e1fdfac18a23f9eef113dbe64f3c00"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00075.json",
+        "bytes": 54568,
+        "sha256": "63d6b8e93ab74ae7ee4836ac556f3ee7977480d45e834486b452d7bf9fc0ca7d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00076.json",
+        "bytes": 52945,
+        "sha256": "b3dfdb57dbb32ab4f00868bb25e654243cec2caf6296abe2d3bd1111ec84ade6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00077.json",
+        "bytes": 53116,
+        "sha256": "4f44f294dbe69ad22cd3b4d2d033ea9e50bad5faba800bd37bbbe0b9ee9f3872"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00078.json",
+        "bytes": 52264,
+        "sha256": "dc612c2b49a69807d1e49de5067011e0d8e677d988b1c7ad523ccadc7f77e814"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00079.json",
+        "bytes": 51719,
+        "sha256": "5f96238160f9642ed28e6fdcb7bfd4345a02cc888e0054cd75ca6af08618ded7"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00080.json",
+        "bytes": 52836,
+        "sha256": "ac34332320fa47190a31cd6505f3231a2bd2f801fba52f38de2b623497583f25"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00081.json",
+        "bytes": 52788,
+        "sha256": "a7bf32196b3e6b8f03b1954194073171eb11c7fa19a6e46c11ae466facafe1e3"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00082.json",
+        "bytes": 50322,
+        "sha256": "c98cdaedfd486d8f1d3e6edcbba24ef821c55dadf2af8ffe1dd8a10bbda9420f"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00083.json",
+        "bytes": 53391,
+        "sha256": "a4979d0c0b6ad495496aa8823c82a21f3461c2f233c12b1a404c967c463c87cc"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00084.json",
+        "bytes": 50820,
+        "sha256": "47e127eeec5adbc62271c7265d1abc95696eea74b4d474cd2ccafd4ef918364f"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00085.json",
+        "bytes": 54057,
+        "sha256": "42e1b3c172f2dab0b6943ae9101e94fb8b57e9f464f74020c635949e3647d8e3"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00086.json",
+        "bytes": 51164,
+        "sha256": "466f733e44d9ff2b73aa8063dfefc848b15628bbf039566201f757a83a042149"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00087.json",
+        "bytes": 51497,
+        "sha256": "e24a10db7d5dde560deb6107baefaf62678a26043d19ab186eb3ab6f8205dca7"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00088.json",
+        "bytes": 49765,
+        "sha256": "9fc880129fb928ec7f87ee9a2f9c844c04965f9611bd24effe49f16344bb6ac0"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00089.json",
+        "bytes": 51784,
+        "sha256": "e96421815f3e2a9576b1a891521a3e2a47e09d614b3dbf73c45584b8330cfaba"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00090.json",
+        "bytes": 50234,
+        "sha256": "f2fff8123039fab34cb5eb9fc5abc129d601d302bcb2454ad91cef538fe642b0"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00091.json",
+        "bytes": 52703,
+        "sha256": "01c32dd291f20a2601b3b03c43633aabd4da2484892a05ea44280a9a46325348"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00092.json",
+        "bytes": 51830,
+        "sha256": "63d005cce11520aff66d103ac0d495afc2811bee51ecd8e6f5d83aa67b574ba8"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00093.json",
+        "bytes": 53382,
+        "sha256": "2af59cf2a0b82ce21db755b748eec23d4d70ae4e828e27a2f4cd4f3bad42ae54"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00094.json",
+        "bytes": 51123,
+        "sha256": "4456b0048ebb76291a0ef42febed86ee83ab685b8ccc47b97736b396eaa85739"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00095.json",
+        "bytes": 53167,
+        "sha256": "b2ce3650d2c3bc5d92023c44a0fb78407521afe7285728235e047bb4dc07a471"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00096.json",
+        "bytes": 51161,
+        "sha256": "cf445264cb2affa4d558cdf0a22f781a9a819017250f3824d950b4397a990930"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00097.json",
+        "bytes": 53765,
+        "sha256": "03a9807e297ed9c276d61f44890645323f83409ead058a267b8c28390d459a70"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00098.json",
+        "bytes": 52502,
+        "sha256": "33ca8d289bbfd422b7280aed51b9fbf7faf3230c417a9bc4411190fe09535317"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00099.json",
+        "bytes": 53116,
+        "sha256": "ff933223b401047393549079320a4efc200f6e05ff410f7777e0623820c82aa8"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type1/00100.json",
+        "bytes": 52489,
+        "sha256": "f65eed07b38a9f4dbab1cb8841c0bec1d9635af0770f227005f923f567c0c24a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00001.json",
+        "bytes": 66502,
+        "sha256": "b9cf476ccc27e9c13a801cdcb8d1f40c47eb0d1b9be9f2c0d0a28e05bf8d5792"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00002.json",
+        "bytes": 69142,
+        "sha256": "e87d365e6ecd3b9aa80e704b1616cd80e05d427dfb3748bf5949af2b0ea7119e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00003.json",
+        "bytes": 67395,
+        "sha256": "316158190f4ad9385d958b474f6a1afbca583fb144ccbb205052410b1beb653d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00004.json",
+        "bytes": 64678,
+        "sha256": "f396177fd393c9d7d764e0564cb6925d5d9d478645dd5ba7b41e619706672c85"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00005.json",
+        "bytes": 64900,
+        "sha256": "cce558143f136a00a5a0ccf86aff44c4971666b4a8c4289fea17f6314c64d3ff"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00006.json",
+        "bytes": 65451,
+        "sha256": "1aa7b059d1aa0fa2aec1c89ccafec4c68ae5a3c44805e2c9c437c8dca1ad74d5"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00007.json",
+        "bytes": 65909,
+        "sha256": "25c936fb0c03bccb9fc557ab071bd3a37b191eedd3400394ce6c8e65392be0dd"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00008.json",
+        "bytes": 65849,
+        "sha256": "0a321e6cd06b8eea1eb4d9e8094cd03a7ce92a5006a16c0dd0dec6015e23f4f5"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00009.json",
+        "bytes": 67855,
+        "sha256": "1021a3b25a1e8ccd3a30fe4d3f3106b1d1fe260eddcf62259b470b2a7ae96ca2"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00010.json",
+        "bytes": 69570,
+        "sha256": "7ad7cd24b8a05be421e7a829fff27e6d1404c9c1ef8143271f96509d5b0dae3d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00011.json",
+        "bytes": 65400,
+        "sha256": "8a332f5de3bac0449486f5e38669b4cdf47f74232bcc7a3166b811ece6f85598"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00012.json",
+        "bytes": 66731,
+        "sha256": "5339cfc87248977409e14f973a4dd8c88de20e7fff96d985c92622146a39790b"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00013.json",
+        "bytes": 70697,
+        "sha256": "bc3f0dd4072f874f9cfb096b53c1e740519abd3915c384279c7117e365c615e2"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00014.json",
+        "bytes": 65986,
+        "sha256": "23c61e78e7fbad6539d3b3ed318e7aa045e7d4bb9eae0bbc658883f1e5890494"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00015.json",
+        "bytes": 65228,
+        "sha256": "8caf1f88d67575f8201b6508e77851da406cadcc5ba0a38c69aa8926026ab290"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00016.json",
+        "bytes": 67911,
+        "sha256": "8b1da3bb450394970caff77b9ee3280d530ea3f87250fa6f5c433aea73f94411"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00017.json",
+        "bytes": 65563,
+        "sha256": "4213e64d1b20867e7b28cdb2d55d2a7a2728a0850c488910a9f4fe938753b1f0"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00018.json",
+        "bytes": 65018,
+        "sha256": "1b08c076b130a88656cf9fb3634f315aceb6b8545026b5892109d52d530de5d7"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00019.json",
+        "bytes": 68844,
+        "sha256": "6f1b6c4d98b561d762b7350131a3072e5fc531598189e5aa9682ff5d66cbf337"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00020.json",
+        "bytes": 67783,
+        "sha256": "b4d6a8b04463851e8ff73eac6228200195d84d68a7048b4069943cb2c1a0a624"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00021.json",
+        "bytes": 68796,
+        "sha256": "c06db0c8c448369728688aa287b1234869b96f038e9f969e23387959bcea02d3"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00022.json",
+        "bytes": 66293,
+        "sha256": "f4d269d7e3941fc6d937ee251a3b7cfffce7fdaf9335cb1584d41e3dfde75000"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00023.json",
+        "bytes": 64961,
+        "sha256": "43cbe760aa84d2de9b96464029399eaf2324251251dae024f5fd34b73983f6bc"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00024.json",
+        "bytes": 67232,
+        "sha256": "4ceb1bd12037c25da9a5f902fa1ce73db637552942e492b97dd3d3fa7670f5ee"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00025.json",
+        "bytes": 67139,
+        "sha256": "f3036567efcb7bc66d5dbb8c2f02a813aeca599baaf7505de84aa7c7efb6c971"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00026.json",
+        "bytes": 69526,
+        "sha256": "24fdeaea220fd144b9b06273377372b054a65c8ca735ca83289cdea8d20bbe1b"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00027.json",
+        "bytes": 65367,
+        "sha256": "e2601d2e5a58fb59d672363d11cb50c13da37ac27d813069609817baeaf7d0f3"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00028.json",
+        "bytes": 64760,
+        "sha256": "b6484a92aec7770be55091488cd590ce7584dde82c3e6c1c3b6db134a782d742"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00029.json",
+        "bytes": 65411,
+        "sha256": "97d106707a704bbd8ff9dfd0155ca84cbfca7fa399bd5771c048bc77c9f7cf16"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00030.json",
+        "bytes": 67333,
+        "sha256": "79fe8ae1aed5cb3ddd5d45458940df97855d19b41534ec30817b1ab2ee8a6d10"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00031.json",
+        "bytes": 68940,
+        "sha256": "5c3b37c5ea8f713e6811e7b7b031d9fc86c9b8100ed3158a375b532a7081c0e3"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00032.json",
+        "bytes": 64503,
+        "sha256": "29f0a66f9e57095ce6653a9413d295d17a2cce9746e62312fe1816e70f51f6e6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00033.json",
+        "bytes": 64838,
+        "sha256": "3d10eee3d370e93648832ef68ebe654fe5b598386bc79f120c9d918cef8a7401"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00034.json",
+        "bytes": 66921,
+        "sha256": "1cef7d85174713565b406be2b7dfc9e964b651dac6351865380c0351f5608702"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00035.json",
+        "bytes": 68905,
+        "sha256": "4b9f7da97a2398ed2358dcd0aae8213ef4b761c86ec99e0bfe078a5c4c507fdb"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00036.json",
+        "bytes": 69879,
+        "sha256": "f049127215518edebd9bc3ffe618cae7a91e4d591657a97af2a03a20d40e28d6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00037.json",
+        "bytes": 69514,
+        "sha256": "b97875eb4b82b01d542190c6fd7de93310ab09a79690365d2d6fd716174e2ecc"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00038.json",
+        "bytes": 68488,
+        "sha256": "590aa30601bf7192210ee7c18072955018dc3367ea2126296a83474ad0c73676"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00039.json",
+        "bytes": 69810,
+        "sha256": "0985be5ed6bcb16ed5863aabe64b33072922d705727ec2e97e54db7c368599fe"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00040.json",
+        "bytes": 67589,
+        "sha256": "6aaacf0ee86d6b6410ff2a002ef9e2da0b5fa7e92040a330ade62c41aec2ee18"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00041.json",
+        "bytes": 66258,
+        "sha256": "60bc52160e2ca84fa6c22a0eb515b1df03389922bdb66f96507f0c0018a8173c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00042.json",
+        "bytes": 65463,
+        "sha256": "a87cae3c92ca465cf89c6c9e9de036a4e4e941b250cd6fec5d89d399abe8ed5e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00043.json",
+        "bytes": 66184,
+        "sha256": "3352c1bd92cacfbbea3b39a1b9e7b917fc4f929e0b5635fda898fe1fcdb3801b"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00044.json",
+        "bytes": 68962,
+        "sha256": "b2200c86e793f0f73f00d04d354ff4d74759ed83ddbe1dc247ffe9c5512d6a61"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00045.json",
+        "bytes": 65736,
+        "sha256": "03b736478c982f6a95b88457a7fb45b430a110bc84ef0c79fd6fd9766ad5d532"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00046.json",
+        "bytes": 68645,
+        "sha256": "fed8da2b15c4daa2f7d6eabe8cb4ba660daaf361ddb45d78e6f3b971fb860105"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00047.json",
+        "bytes": 64837,
+        "sha256": "5794c0c91dfd6cae0e82cb764b1db81ba6f8c1367dbc863c2d3dbec652b2e068"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00048.json",
+        "bytes": 65170,
+        "sha256": "dda4fad82d0a30c96a7fc1490e8f238842daa017b99ec8c6179d4a42fd736678"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00049.json",
+        "bytes": 64070,
+        "sha256": "c6c256facdbc1d92e9ea1290681b90e9e0090407217315b17869bb8876fad23d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00050.json",
+        "bytes": 64642,
+        "sha256": "a20c785e64fcb1fd1a404a0a815777c9f46c7623c2bd787f1e620f030f6d471a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00051.json",
+        "bytes": 66745,
+        "sha256": "1a48628b2d138ea3a54b5a9f9e388e7c6a492621373b7bc1646cdf17c080d455"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00052.json",
+        "bytes": 66426,
+        "sha256": "d5537c4ccee1edb19bc7b1be2ee4dd1c9a47a2d1bf293195827ff5a07439eb48"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00053.json",
+        "bytes": 67020,
+        "sha256": "c5d1734f89398e3043c14709c72f5348802fa759a331ce6db0b5a6f1c4a5b74c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00054.json",
+        "bytes": 65976,
+        "sha256": "e33fe8addf7ab5315cb2321a0b7b0207880eab7acc30e1efac58a13e2f7e74db"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00055.json",
+        "bytes": 69431,
+        "sha256": "2baf85d0432c9fb4c16ac49e6c8c6caee9ca7dd95e8d95e6d2be251f3538289d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00056.json",
+        "bytes": 71275,
+        "sha256": "5003ded02f494c8db3f995658be3ed648861f30d5b8dc14c5f871f28ca570f16"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00057.json",
+        "bytes": 71174,
+        "sha256": "1942b5f45cf23e643e8feb6aca2c55e567cba9d4e222cb0c360eead330537df0"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00058.json",
+        "bytes": 64621,
+        "sha256": "5f171ace1468913324b6943a15cf470f69bba9b526e3d2111f836927bbd0ddb4"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00059.json",
+        "bytes": 67694,
+        "sha256": "e6a9b17db48e0f9623c838ae39c03eb8ddcf159497c55b976c154896c33715fb"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00060.json",
+        "bytes": 63788,
+        "sha256": "432ead2759fcdfb8169c940e35e4a6e4b407b4d7f60219cea4ddecb62c6813a6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00061.json",
+        "bytes": 64032,
+        "sha256": "37dc2d66b5de1b2c01532fdd17c6ccb978b9e7581f2f6c4bb4f265bedc272140"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00062.json",
+        "bytes": 66221,
+        "sha256": "9369729ebabcb33cac148d7d5e44a5f73004dd8b788de78ac9e5a5a0e8367805"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00063.json",
+        "bytes": 67868,
+        "sha256": "236f6306d911074bb591744c86d5bd5ce425c6953144c4e9f925a034076bb658"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00064.json",
+        "bytes": 67124,
+        "sha256": "3494d53be1a35766c03ee5e9da004368508d6cd590a07a7f35a9466cda80acb8"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00065.json",
+        "bytes": 66571,
+        "sha256": "ef91e07de61f53bd9b9b03faa80baa2be99f718f5d714211d2c5ac11490fbc9c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00066.json",
+        "bytes": 68595,
+        "sha256": "3302434e7f59997d71fa2ca02a0c1cc4179dcaf2ee0abd31109ba159e463b596"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00067.json",
+        "bytes": 70497,
+        "sha256": "adac2bfc873f7f4418660b66dc1d46deaf6aa0f7c56083c447320477b792f57c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00068.json",
+        "bytes": 66192,
+        "sha256": "654594a2be35f2209478a46cf6f480eda3e13eaca531cb79b9a7a9831e52b490"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00069.json",
+        "bytes": 68301,
+        "sha256": "37ee1b36dedc4ff0ea6aa89a25b16ddd3ce71595310657086862dd2b00b4f5d5"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00070.json",
+        "bytes": 68928,
+        "sha256": "edd5e6e8b65c20c89cd14ac288049b4fbb7805b00d24082e725b804418807158"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00071.json",
+        "bytes": 68803,
+        "sha256": "4388138da4c7491cd4f73305105da99db4a256d957b206a5973e69ab19815c9f"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00072.json",
+        "bytes": 67625,
+        "sha256": "7b7187f9047f7a25633d208fd4cd54ff79eb75a150b9e1df5446cef70dff2a69"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00073.json",
+        "bytes": 67096,
+        "sha256": "1d66756af358405b663d9fade9d962bb992eabd868b7dee165558bcd77bcfdfc"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00074.json",
+        "bytes": 67017,
+        "sha256": "1ed628e2acdf024a154f7a13ba047ab9ab26ed4177c90052d74657c9f0355174"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00075.json",
+        "bytes": 65428,
+        "sha256": "1dd84035cd028674544188adbb71244572555ee31d3e0c609f0f958740faf04a"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00076.json",
+        "bytes": 64809,
+        "sha256": "4d6d187b86c85dec02b717571a6f6f343a11a4d094f98972ed05877d6fb312b7"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00077.json",
+        "bytes": 65077,
+        "sha256": "94bfe4314834f815a2e3d3a3750f35a47df06c4de1302664669ea02030c4de1c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00078.json",
+        "bytes": 65707,
+        "sha256": "9ba35c64ad1c35ce621bd62f807104f1e33ce4f288b43a5820a470bb00b90f62"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00079.json",
+        "bytes": 67104,
+        "sha256": "3a48535b02c5fead9c92d810d5a2fc60f4e154138df0c1a7d2872164c5caa884"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00080.json",
+        "bytes": 67693,
+        "sha256": "e000436db6cf0307add97e119759aa96b3fd508e8583b6fe2b2e3a8af69ad69e"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00081.json",
+        "bytes": 65858,
+        "sha256": "97d5a5e9aaf51927e23d13db476580f2e24a15db0e2e7b0d71e2e71da9839254"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00082.json",
+        "bytes": 67296,
+        "sha256": "ad1c39f37003ec4ec7e51f91c274df7a98324d176b6d30f2daa227bf3b47e896"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00083.json",
+        "bytes": 66595,
+        "sha256": "3b1f8f86886eef9b744e11a99172ef46ce2670420153cd9263c1649ed9c65087"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00084.json",
+        "bytes": 65437,
+        "sha256": "1a678817167ee9bc8e4be0b72d82eb18205b63aea5555ed0806d1937be51e7a1"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00085.json",
+        "bytes": 64937,
+        "sha256": "fea638cc816a616b90d5cdfafea2135f0e7332fd4a04a9960ef772fe0a5345b2"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00086.json",
+        "bytes": 68314,
+        "sha256": "7b4cd9d05f2a6d5aeec3342f11a0dc78b773dbef9d993993b7c6ebd145f9c3b5"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00087.json",
+        "bytes": 64777,
+        "sha256": "a1c4a992d0ac07082133ba2f2fba67beb327a0ada79e04514db9b23a8a69860d"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00088.json",
+        "bytes": 65228,
+        "sha256": "1ac74d3b90db22ae52b6a8c5d51fe34db6b6d6faf6b54a8db2c9b54e17b2b9a9"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00089.json",
+        "bytes": 65349,
+        "sha256": "aec78cea8c53dfed2004bf5504afb774286f5c61693469ecc0ac94c50f0f03c1"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00090.json",
+        "bytes": 66195,
+        "sha256": "8e736428fd9f4a9fa5662cb74ea8762f48f38c6b601f650ef844e6514537ff1f"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00091.json",
+        "bytes": 68791,
+        "sha256": "081eb35753d072c0602cb6858a921f796bf2322f5859d6ee26a00f27e341441f"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00092.json",
+        "bytes": 67089,
+        "sha256": "2073f13fa966fae48ebb487bf2f8d3f5dcc2ab83978dcf8577667a3220bc46d8"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00093.json",
+        "bytes": 64620,
+        "sha256": "bfed2ba1ef2ad1b671035eb80d4c7af950467e5dcf92d71f73fc378ec615c0cf"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00094.json",
+        "bytes": 69487,
+        "sha256": "f51506f076c23debb3a1be369a77b383daeea5da50a2ea81ec16a3515d38c680"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00095.json",
+        "bytes": 63663,
+        "sha256": "021567757de15ca23d095736ba77420ec7c076391dc033b689096691388ceed9"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00096.json",
+        "bytes": 64555,
+        "sha256": "a908f892542d722cdecfc6113abc4ef20a809a3deb676ea126b3a68030ba8f1b"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00097.json",
+        "bytes": 66265,
+        "sha256": "6f091b6ad992cd575505c602888d260131d049a896e489d8c348c8d7f47764fa"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00098.json",
+        "bytes": 69542,
+        "sha256": "dc3e5c7df2af6fbca44ec50b8df29b91e2cb24be28638e94a02b8b6552f68fc6"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00099.json",
+        "bytes": 67013,
+        "sha256": "289d283b344d5a218fa5a76a9eb4bf82660a22f8971623128bfb54d17c7db52c"
+      },
+      {
+        "path": "data/external/agami_bank_statements/raw/train/India_Bank_Statement_Digital_Type2/00100.json",
+        "bytes": 68608,
+        "sha256": "d9f826ead7df151d88a122b90925716fe1a7febc06653e37b2991228525ec5ce"
+      },
+      {
+        "path": "data/external/sikhonow_upi/README.md",
+        "bytes": 497,
+        "sha256": "52d1910159dc602f85b636bf20b6e4e6b8cae5743f3870a2ae12462aa1f6641f"
+      },
+      {
+        "path": "data/external/sikhonow_upi/processed/transactions.jsonl",
+        "bytes": 2372601,
+        "sha256": "dce28da60f6e24e41cdcc3be5336a15a66627052f84e45cf70911a96d61f16cd"
+      },
+      {
+        "path": "data/external/sikhonow_upi/raw/upi-transactions.csv",
+        "bytes": 287969,
+        "sha256": "6bee4d62dff3e88fecb505cb8fbd025fa29cf2a2df7db01e97794520d3aec3d4"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/README.md",
+        "bytes": 715,
+        "sha256": "ad383c929ec6b6dec528dd956f05da64b2d06869158a38766acf908b3265e3ea"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/processed/test_id.jsonl",
+        "bytes": 590214,
+        "sha256": "96944a4787b3e696682adee22984e231f53e837a325a0acfa8e568b13ea9aa37"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/processed/test_ood.jsonl",
+        "bytes": 594408,
+        "sha256": "a22629abd8e5559212932d94d933be15634b04c0479a7726bd0caf639c7744bb"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/processed/train.jsonl",
+        "bytes": 5864993,
+        "sha256": "456edae3093a3894eefe9ee96f1217abb7da814ff2b5e87be7c148c864b26328"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/processed/val.jsonl",
+        "bytes": 348722,
+        "sha256": "8633029ad0fe47894c241d225a029d71c1f98900cb9f044448a522b73a9b4e6e"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/raw/README.md",
+        "bytes": 1637,
+        "sha256": "81efca617131721bbfc07ae47782ed5b5d377b9887e2cce60f63288dc42ea24b"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/raw/dataset_summary.json",
+        "bytes": 2344,
+        "sha256": "344ae365ed08d34b45c9c9de25021b9e312b8051fea0a6226589bf73df028cdf"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/raw/test_id.jsonl",
+        "bytes": 246753,
+        "sha256": "45e986886491a443dda56ab6ec677b4341efb376aa620a20e4f7362bd52a0ad3"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/raw/test_ood.jsonl",
+        "bytes": 249291,
+        "sha256": "c59860b9fd89a0315a757f10957773da0d87a5cd0b8215cef07b355d06060e7a"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/raw/train.jsonl",
+        "bytes": 2461126,
+        "sha256": "fa4f398393485df39689e600310736fb2b68cec7e00ecfe0691c7678e1c11755"
+      },
+      {
+        "path": "data/external/tarizvi_bank_parsing/raw/val.jsonl",
+        "bytes": 146391,
+        "sha256": "5dfcd51901e8730331ee13877533c8704a7a3ac10aeebc9b8cf70abc4fa281eb"
+      }
+    ]
+  }
+}

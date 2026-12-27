@@ -1,0 +1,52 @@
+{
+  "schema_version": "paisa-dataset-manifest-v1",
+  "generated_datasets": {
+    "synthetic-v2": {
+      "category": "synthetic",
+      "training_rows": 5400,
+      "validation_rows": 600,
+      "seen_format_diagnostic_rows": 600,
+      "unseen_format_final_rows": 600,
+      "outcome_labels": false,
+      "bank_holdout": false,
+      "notes": "Generated narration classification only; no independently verified payment outcomes."
+    }
+  },
+  "public_datasets_reviewed_not_integrated": [
+    {
+      "id": "AgamiAI/Indian-Bank-Statements",
+      "url": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements",
+      "category": "synthetic Indian business statements",
+      "license": "Apache-2.0",
+      "potential_use": "parser format fixtures only",
+      "outcome_labels": false,
+      "personal_data": "dataset card describes generated records; still inspect each download before use",
+      "status": "not downloaded or integrated"
+    },
+    {
+      "id": "mitulshah/transaction-categorization",
+      "url": "https://huggingface.co/datasets/mitulshah/transaction-categorization",
+      "category": "mixed-country merchant/category text; machine-generated annotations",
+      "license": "MIT",
+      "potential_use": "merchant text only, not payment failure labels",
+      "outcome_labels": false,
+      "status": "not downloaded or integrated"
+    },
+    {
+      "id": "NPCI/nemo-gym-indian-banking",
+      "url": "https://huggingface.co/datasets/NPCI/nemo-gym-indian-banking",
+      "category": "synthetic banking support tasks",
+      "license": "Apache-2.0",
+      "potential_use": "agent workflow tests, not statement narration classification",
+      "outcome_labels": false,
+      "status": "not downloaded or integrated"
+    }
+  ],
+  "real_data": {
+    "records": 0,
+    "independently_verified_outcomes": 0,
+    "banks_covered": [],
+    "consent_status": "no real statement supplied",
+    "raw_data_policy": "local only; never commit"
+  }
+}

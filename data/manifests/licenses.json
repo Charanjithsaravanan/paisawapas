@@ -1,0 +1,30 @@
+{
+  "manifest_version": "external-dataset-licenses-v1",
+  "datasets": [
+    {
+      "name": "AgamiAI/Indian-Bank-Statements",
+      "owner": "AgamiAI Inc.",
+      "source": "https://huggingface.co/datasets/AgamiAI/Indian-Bank-Statements",
+      "license": "Apache-2.0 as declared in the dataset card",
+      "revision": "e921370fcd61cdeeb25a55fa34e476dfabf18be8",
+      "acquired_scope": "200 digital JSON files; scanned PDFs excluded"
+    },
+    {
+      "name": "TARizvi/indian-bank-txn-parsing",
+      "owner": "TARizvi",
+      "source": "https://huggingface.co/datasets/TARizvi/indian-bank-txn-parsing",
+      "license": "Apache-2.0 as declared in the dataset card",
+      "revision": "f3ef8f1fec07bfeefb4494b9bff77a90d4b61a21",
+      "acquired_scope": "README, summary, and train/val/test_id/test_ood JSONL splits"
+    },
+    {
+      "name": "SikhoNow UPI Transactions",
+      "owner": "SikhoNow",
+      "source": "https://sikhonow.in/projects/python-upi-transactions-eda",
+      "download": "https://sikhonow.in/datasets/upi-transactions.csv",
+      "license": "CC BY 4.0",
+      "required_attribution": "Synthetic dataset by SikhoNow (sikhonow.in/projects)",
+      "version": "Content SHA-256 is recorded in checksums.json"
+    }
+  ]
+}
