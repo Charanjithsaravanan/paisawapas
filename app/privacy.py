@@ -64,6 +64,12 @@ def fingerprints_equal(left, right):
 def redact_reference_text(value, references=()):
     """Remove extracted and common numeric references before narration leaves the matcher."""
     text = str(value or "")
+    # Also redact labelled values that were intentionally not accepted for
+    # matching (for example a short, bank-specific identifier).
+    text = re.sub(
+        r"(?i)\b(?:UTR|RRN|REF(?:ERENCE)?|TXN(?:\s*ID)?|TRANSACTION\s*ID)"
+        r"\s*[:#=/ -]*[A-Z0-9][A-Z0-9-]{4,39}\b",
+        "<REFERENCE>", text)
     for reference in references:
         normalized = normalize_reference(reference)
         if normalized:

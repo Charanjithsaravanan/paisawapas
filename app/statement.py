@@ -134,6 +134,11 @@ def find_columns(rows, mapping=None):
         for field, aliases in ALIASES.items():
             if field in {"date", "transaction_date", "value_date"}:
                 continue
+            explicit_index = mapping.get(f"{field}_index")
+            if (explicit_index is not None and str(explicit_index).isdigit()
+                    and int(explicit_index) < len(names)):
+                columns[field] = int(explicit_index)
+                continue
             wanted = [clean_header(mapping[field])] if mapping and mapping.get(field) else aliases
             for alias in wanted:
                 if alias in names:
@@ -404,3 +409,71 @@ def processing_report(transactions, skipped):
             "rows_requiring_review": sum(bool(t.get("parse_warnings")) for t in transactions),
             "possible_duplicate_rows": len(keys) - len(set(keys)),
             "date_mapping": date_info}
+
+
+def review_diagnostics(rows, header_at, columns, transactions, mapping=None):
+    """Return row-number-only parser findings; never echo source cell contents."""
+    mapping = mapping or {}
+    accepted = {int(txn["row"]): txn for txn in transactions}
+    blank_rows, unparsed_rows, accepted_issues = [], [], []
+    nonempty_count = 0
+    transaction_format = mapping.get("transaction_date_format") or mapping.get("date_format")
+    value_format = mapping.get("value_date_format") or mapping.get("date_format")
+
+    for row_number, row in enumerate(rows[header_at + 1:], start=header_at + 2):
+        if not any(str(value or "").strip() for value in row):
+            blank_rows.append(row_number)
+            continue
+        nonempty_count += 1
+        txn = accepted.get(row_number)
+        if txn:
+            issues = []
+            if txn.get("transaction_date") is None:
+                issues.append("transaction_date_missing_or_unparsed")
+            if not str(txn.get("narration") or "").strip():
+                issues.append("description_missing")
+            if issues:
+                accepted_issues.append({"row": row_number, "issues": issues})
+            continue
+
+        def cell(field):
+            index = columns.get(field)
+            return row[index] if index is not None and index < len(row) else None
+
+        reasons = []
+        if (parse_date(cell("transaction_date"), transaction_format) is None
+                and parse_date(cell("value_date"), value_format) is None):
+            reasons.append("date_missing_or_unparsed")
+        if "debit" in columns:
+            amount = parse_amount(cell("debit")) + parse_amount(cell("credit"))
+        else:
+            amount = parse_amount(cell("amount"))
+            direction = str(cell("drcr") or "").strip().lower()
+            if not (direction.startswith("d") or direction.startswith("c")):
+                reasons.append("direction_missing_or_unrecognized")
+        if amount <= 0:
+            reasons.append("amount_missing_or_zero")
+        unparsed_rows.append({"row": row_number, "reasons": reasons or ["not_parsed"]})
+
+    duplicate_keys = {}
+    for txn in transactions:
+        key = (txn.get("transaction_date") or txn.get("date"), txn.get("debit", 0),
+               txn.get("credit", 0), txn.get("narration", ""), txn.get("reference", ""))
+        duplicate_keys.setdefault(key, []).append(int(txn["row"]))
+    duplicate_groups = [sorted(group) for group in duplicate_keys.values() if len(group) > 1]
+
+    balance_rows, previous_balance = [], None
+    for txn in sorted(transactions, key=lambda item: int(item["row"])):
+        balance = txn.get("balance")
+        if previous_balance is not None and balance is not None:
+            residual = round(previous_balance + float(txn.get("credit", 0) or 0)
+                             - float(txn.get("debit", 0) or 0) - float(balance), 2)
+            if abs(residual) > 0.02:
+                balance_rows.append(int(txn["row"]))
+        previous_balance = balance
+
+    return {"source_nonempty_rows": nonempty_count,
+            "accepted_rows": len(transactions), "unparsed_rows": unparsed_rows,
+            "blank_rows": blank_rows, "accepted_rows_with_issues": accepted_issues,
+            "duplicate_groups": duplicate_groups, "balance_discrepancy_rows": balance_rows,
+            "coverage_note": "These checks do not prove that every source transaction was recognized. Compare source rows independently."}

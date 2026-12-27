@@ -117,6 +117,9 @@ def assess(case, today: date):
     if case.get("reversal_date") and not case.get("reversal_complete", True):
         return {**base, "state": "manual_review",
                 "missing_evidence": ["Confirm the full reversal; current evidence is partial or ambiguous"]}
+    if case.get("match_review_decision") in {"rejected", "partial_reversal", "needs_review"}:
+        return {**base, "state": "manual_review",
+                "missing_evidence": ["The user rejected, partially confirmed, or deferred the suggested credit relationship"]}
     if (case.get("match") in {"weak_amount", "ambiguous", "suggested"}
             or case.get("match_classification") in {
                 "STRONG_COMPOSITE_MATCH", "WEAK_AMOUNT_MATCH", "PARTIAL_REVERSAL",

@@ -3,101 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PaisaWapas - find the money your bank owes you</title>
+  <meta name="theme-color" content="#f7f8fa">
+  <title>PaisaWapas — transaction review</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <p class="brand">PaisaWapas</p>
-      <p class="hero-label">Your bank may still owe you</p>
-      <p class="hero-amount" id="total">₹0</p>
-      <p class="hero-sub" id="subtotal">Upload a statement to find late refunds.</p>
-    </div>
-  </header>
-
-  <main class="wrap">
-    <section class="panel" id="upload">
-      <div class="row">
-        <label class="btn primary">Upload statement
-          <input type="file" id="file" accept=".csv,.xlsx,.json" hidden>
-        </label>
-        <button class="btn" id="sample">Try sample statement</button>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" data-route="overview" aria-label="PaisaWapas overview">
+        <span class="brand-mark" aria-hidden="true">P</span><span class="brand-name">PaisaWapas</span>
+      </a>
+      <div class="workspace-label">YOUR WORKSPACE</div>
+      <nav class="nav-list">
+        <a href="#overview" class="nav-link active" data-route="overview" aria-label="Start here" title="Start here"><span aria-hidden="true">⌂</span><span class="nav-label">Start here</span></a>
+        <a href="#statements" class="nav-link" data-route="statements" aria-label="Add statement" title="Add statement"><span aria-hidden="true">▤</span><span class="nav-label">Add statement</span></a>
+        <a href="#transactions" class="nav-link" data-route="transactions" aria-label="Parsed rows" title="Parsed rows"><span aria-hidden="true">⇄</span><span class="nav-label">Parsed rows</span></a>
+        <a href="#investigations" class="nav-link" data-route="investigations" aria-label="Possible matches" title="Possible matches"><span aria-hidden="true">◎</span><span class="nav-label">Possible matches</span></a>
+        <a href="#cases" class="nav-link" data-route="cases" aria-label="Review cases" title="Review cases"><span aria-hidden="true">▣</span><span class="nav-label">Review cases</span></a>
+      </nav>
+      <div class="workspace-label nav-spacer">NEXT STEPS</div>
+      <nav class="nav-list">
+        <a href="#documents" class="nav-link" data-route="documents" aria-label="Prepare documents" title="Prepare documents"><span aria-hidden="true">▧</span><span class="nav-label">Prepare documents</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="#privacy" class="nav-link" data-route="privacy" aria-label="Privacy and settings" title="Privacy and settings"><span aria-hidden="true">◈</span><span class="nav-label">Privacy & settings</span></a>
+        <a href="#help" class="nav-link" data-route="help" aria-label="Help" title="Help"><span aria-hidden="true">?</span><span class="nav-label">Help</span></a>
+        <button class="collapse-toggle" id="sidebar-collapse" aria-label="Collapse sidebar" title="Collapse sidebar">‹<span class="nav-label">Collapse sidebar</span></button>
+        <div class="privacy-mini"><span class="privacy-dot"></span><span>Files are not intentionally retained</span></div>
       </div>
-      <p class="hint">CSV, XLSX, or transaction JSON. Your file is read for this request and not intentionally retained by the app.</p>
-      <p class="status" id="status" role="status"></p>
-      <form id="mapping" hidden>
-        <p><b>Review statement columns</b></p>
-        <label>Transaction date (used for RBI TAT) <select name="transaction_date"></select></label>
-        <label>Value date (kept for reconciliation) <select name="value_date"></select></label>
-        <label>Transaction date format (optional, e.g. %d/%m/%Y) <input name="transaction_date_format" autocomplete="off"></label>
-        <label>Value date format (optional, e.g. %d/%m/%Y) <input name="value_date_format" autocomplete="off"></label>
-        <label>Description <select name="narration"></select></label>
-        <label>Debit <select name="debit"></select></label>
-        <label>Credit <select name="credit"></select></label>
-        <label class="check"><input type="checkbox" name="transaction_date_confirmed" value="true">
-          I verified this source column is the transaction date</label>
-        <button class="btn primary">Read statement</button>
-      </form>
-    </section>
+    </aside>
 
-    <section class="panel" id="agent" hidden>
-      <h2>Agent <span class="chip" id="mode"></span></h2>
-      <ol id="steps"></ol>
-    </section>
+    <div class="mobile-scrim" id="mobile-scrim" hidden></div>
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+        <div class="breadcrumbs"><span>PaisaWapas</span><span aria-hidden="true">/</span><strong id="page-title">Overview</strong></div>
+        <div class="top-actions">
+          <span class="local-badge"><span class="privacy-dot"></span>Private workspace</span>
+          <button class="icon-button" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">◐</button>
+        </div>
+      </header>
 
-    <section id="cases" aria-live="polite"></section>
+      <main id="main" tabindex="-1">
+        <section class="view active-view" id="view-overview" data-view="overview">
+          <div class="page-heading">
+            <div><p class="eyebrow">A GUIDED PAYMENT REVIEW</p><h1>Check a payment from your statement.</h1>
+              <p class="lede">Add a statement, check the parsed rows, then review any possible matches.</p></div>
+            <button class="button button-primary" data-go="statements">Start with a statement</button>
+          </div>
+          <ol class="workflow-steps" aria-label="Three steps to review a payment">
+            <li><span>1</span><div><strong>Add a statement</strong><small>CSV or XLSX</small></div></li>
+            <li><span>2</span><div><strong>Check parsed rows</strong><small>See warnings and discrepancies</small></div></li>
+            <li><span>3</span><div><strong>Review possible matches</strong><small>Confirm evidence yourself</small></div></li>
+          </ol>
+          <div class="summary-grid" aria-label="Workspace summary">
+            <article class="summary-card"><span class="summary-label">Rows parsed</span><strong id="summary-transactions">—</strong><span class="summary-note" id="summary-transactions-note">Add a statement to begin</span></article>
+            <article class="summary-card"><span class="summary-label">Cases needing review</span><strong id="summary-attention">—</strong><span class="summary-note">Shown after case analysis</span></article>
+            <article class="summary-card"><span class="summary-label">Possible matches</span><strong id="summary-matches">—</strong><span class="summary-note">Review each one before relying on it</span></article>
+          </div>
+          <div class="overview-grid">
+            <section class="surface upload-callout">
+              <div class="section-heading"><div><p class="eyebrow">STEP 1</p><h2>Add your statement</h2></div><span class="step-number">01</span></div>
+              <p>Choose a CSV or XLSX statement. The next screen shows parsed rows and any automatic checks that need your attention.</p>
+              <button class="button button-primary" data-go="statements">Choose a CSV or XLSX file</button>
+              <p class="fine-print">A statement cannot prove a payment failed. You remain in control of every confirmation.</p>
+            </section>
+            <section class="surface attention-panel">
+              <div class="section-heading"><div><p class="eyebrow">NEXT STEPS</p><h2>Review queue</h2></div><button class="text-button" data-go="cases">View cases</button></div>
+              <div id="overview-review-list" class="empty-state compact"><span class="empty-icon" aria-hidden="true">✓</span><p>No cases need your attention yet.</p></div>
+            </section>
+          </div>
+          <section class="surface recent-panel">
+            <div class="section-heading"><div><p class="eyebrow">CURRENT SESSION</p><h2>Recent activity</h2></div></div>
+            <div id="recent-activity" class="activity-list"><p class="empty-copy">Your statement review activity will appear here.</p></div>
+          </section>
+          <section class="surface agent-panel" id="agent-summary" aria-live="polite"></section>
+          <p class="trust-note"><span aria-hidden="true">ⓘ</span> Compensation figures, when available, are preliminary estimates from the backend rules engine—not a guarantee of recovery.</p>
+        </section>
 
-    <details class="panel">
-      <summary>Add a failed payment that was never refunded</summary>
-      <form id="manual">
-        <label>Date <input type="date" name="debit_date" required></label>
-        <label>Amount (₹) <input type="number" name="amount" min="1" step="0.01" required></label>
-        <label>12-digit reference <input name="reference" inputmode="numeric" maxlength="30"></label>
-        <label>Type <select name="type">
-          <option value="upi_p2p">UPI to a person</option>
-          <option value="upi_merchant">UPI to a shop</option>
-          <option value="imps">IMPS</option>
-          <option value="atm">ATM, no cash</option>
-          <option value="card">Card payment</option>
-        </select></label>
-        <label>Verified incident <select name="incident" required>
-          <option value="">Choose what happened</option>
-          <option value="upi_transfer_beneficiary_not_credited">UPI transfer: recipient not credited</option>
-          <option value="upi_merchant_confirmation_missing">UPI merchant: confirmation missing</option>
-          <option value="imps_beneficiary_not_credited">IMPS: recipient not credited</option>
-          <option value="atm_cash_not_dispensed">ATM: cash not dispensed</option>
-          <option value="card_to_card_beneficiary_not_credited">Card transfer: recipient not credited</option>
-          <option value="pos_confirmation_missing">Card at shop: confirmation missing</option>
-        </select></label>
-        <label class="check"><input type="checkbox" name="domestic_transaction" value="true" required>
-          Both sending and receiving sides were in India</label>
-        <button class="btn primary">Add case</button>
-      </form>
-    </details>
+        <section class="view" id="view-statements" data-view="statements" hidden>
+          <div class="page-heading"><div><p class="eyebrow">STEP 1 OF 3</p><h1>Add your statement</h1><p class="lede">Choose a CSV or XLSX file. If a column name is unclear, we’ll ask you to map it.</p></div></div>
+          <section class="surface upload-surface" aria-labelledby="upload-title">
+            <div class="upload-drop" id="drop-zone">
+              <div class="upload-icon" aria-hidden="true">↑</div><h2 id="upload-title">Drop your statement here</h2>
+              <p>CSV or XLSX · up to 2 MB · up to 5,000 rows</p>
+              <input type="file" id="file" class="file-input" accept=".csv,.xlsx" aria-label="Choose a CSV or XLSX statement">
+              <label class="button button-primary file-picker-label" id="choose-file" for="file">Browse files</label>
+              <p class="selected-file" id="selected-file" role="status" hidden><strong id="selected-file-name"></strong><span id="selected-file-size"></span></p>
+              <p class="fine-print">Your file is sent to this app's server for parsing and is not intentionally retained. Processing depends on where you host PaisaWapas.</p>
+            </div>
+            <div class="sample-row"><span>Just exploring?</span><button class="text-button" id="sample">Load fictional sample statement</button><span class="fiction-tag">FICTIONAL DATA</span></div>
+            <div class="upload-progress" id="upload-progress" hidden><span class="spinner" aria-hidden="true"></span><span>Reading the statement…</span></div>
+            <p class="status-message" id="status" role="status" aria-live="polite"></p>
+            <form class="mapping-form" id="mapping" hidden>
+              <div class="section-heading"><div><p class="eyebrow">COLUMN MAPPING</p><h2>Check the statement fields</h2></div></div>
+              <p class="callout warning-callout">Transaction date is used for deadline calculations. Value Date is kept separately and never substituted automatically.</p>
+              <div class="mapping-grid">
+                <label>Transaction date<select name="transaction_date"></select></label>
+                <label>Value date<select name="value_date"></select></label>
+                <label>Description<select name="narration"></select></label>
+                <label>Reference number<select name="reference"></select></label>
+                <label>Debit<select name="debit"></select></label>
+                <label>Credit<select name="credit"></select></label>
+                <label>Balance<select name="balance"></select></label>
+                <label>Transaction date format<input name="transaction_date_format" placeholder="e.g. %d/%m/%Y" autocomplete="off"></label>
+                <label>Value date format<input name="value_date_format" placeholder="e.g. %d/%m/%Y" autocomplete="off"></label>
+              </div>
+              <label class="check-row"><input type="checkbox" name="transaction_date_confirmed" value="true"> I checked the statement header and confirm this is the payment transaction date, not just Value Date.</label>
+              <button class="button button-primary">Read mapped statement</button>
+            </form>
+            <div class="processing-summary" id="processing-summary" hidden></div>
+          </section>
+          <section class="surface mapping-note"><h2>What happens to your information?</h2><div class="privacy-columns"><p><strong>Statement file</strong><br>Processed by the server running this app. The application does not intentionally retain the uploaded file.</p><p><strong>Saved cases</strong><br>Assessment cases are stored in this browser's local storage until you delete them.</p><p><strong>Optional AI planner</strong><br>Availability depends on server configuration. The planner does not make financial or deadline decisions.</p></div></section>
+        </section>
 
-    <footer>
-      <p>PaisaWapas drafts complaints; you send them. It is not legal advice.
-         A statement cannot prove a payment failed, so you confirm each one.</p>
-      <button class="link" id="clear">Delete my data from this browser</button>
-    </footer>
-  </main>
+        <section class="view" id="view-transactions" data-view="transactions" hidden>
+          <div class="page-heading"><div><p class="eyebrow">STEP 2 OF 3</p><h1>Check your parsed rows</h1><p class="lede">Review the rows and findings below. Then continue to possible matches. Parsed data stays in this tab’s memory until reload or deletion.</p></div><button class="button button-primary" data-go="cases">Step 3: review possible matches</button></div>
+          <section class="surface review-report" id="review-report" aria-labelledby="review-report-title" hidden>
+            <div class="section-heading"><div><p class="eyebrow">UPLOAD REVIEW</p><h2 id="review-report-title">Parsed rows and discrepancies</h2></div><span class="badge">LOCAL REVIEW</span></div>
+            <p class="review-upload-status" id="review-upload-status" role="status" aria-live="polite"></p>
+            <div class="review-report-counts" id="review-report-counts"></div>
+            <div class="date-mapping-notice" id="date-mapping-notice" hidden><span>We can show your rows now, but need you to confirm which date is the transaction date before calculating a deadline.</span><button class="button button-secondary" type="button" data-go="statements">Review date mapping</button></div>
+            <div class="review-report-actions"><button class="button button-secondary" id="download-parsed" type="button">Download all parsed rows</button><button class="button button-secondary" id="download-discrepancies" type="button">Download row findings</button></div>
+            <details class="review-findings" open><summary id="review-issue-count">0 row-level findings</summary><ul id="review-issue-list"></ul></details>
+            <p class="fine-print">Row findings show automated checks, not confirmed errors. A matching accepted-row count does not prove complete source coverage; reconcile with the original statement.</p>
+          </section>
+          <section class="surface table-surface">
+            <div class="table-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Search transactions</span><input id="transaction-search" type="search" placeholder="Search descriptions or row number"></label>
+              <label class="filter-label">Direction<select id="direction-filter"><option value="all">All activity</option><option value="debit">Debits</option><option value="credit">Credits</option></select></label>
+              <label class="filter-label">Payment type<select id="type-filter"><option value="all">All types</option><option value="upi_p2p">UPI transfer</option><option value="upi_merchant">UPI merchant</option><option value="imps">IMPS</option><option value="atm">ATM</option><option value="card">Card</option><option value="unsure">Unclear</option></select></label>
+              <label class="filter-label">Review status<select id="status-filter"><option value="all">All rows</option><option value="candidate">Candidate rows</option><option value="reference">Reference identified</option></select></label>
+              <label class="filter-label">From<input type="date" id="date-from" aria-label="Transaction date from"></label>
+              <label class="filter-label">To<input type="date" id="date-to" aria-label="Transaction date to"></label>
+            </div>
+            <div class="table-meta" id="transaction-count">No statement loaded</div>
+            <div class="table-wrap"><table><thead><tr><th scope="col"><button class="sort-button" data-sort="transaction_date">Transaction date <span aria-hidden="true">↕</span></button></th><th scope="col">Value date</th><th scope="col">Description</th><th scope="col">Type</th><th scope="col" class="numeric"><button class="sort-button" data-sort="debit">Debit <span aria-hidden="true">↕</span></button></th><th scope="col" class="numeric"><button class="sort-button" data-sort="credit">Credit <span aria-hidden="true">↕</span></button></th><th scope="col">Reference</th><th scope="col">Automated check</th></tr></thead><tbody id="transaction-rows"></tbody></table></div>
+            <div class="pagination" id="transaction-pagination" hidden><button class="button button-secondary" id="previous-page">Previous</button><span id="page-status" aria-live="polite"></span><button class="button button-secondary" id="next-page">Next</button></div>
+            <div id="transaction-empty" class="empty-state"><span class="empty-icon" aria-hidden="true">▤</span><h2>No statement rows to show</h2><p>Import a statement to inspect its parsed transactions.</p><button class="button button-secondary" data-go="statements">Open statements</button></div>
+          </section>
+        </section>
 
-  <dialog id="draft">
-    <div class="tabs" id="languages">
-      <button data-lang="en">English</button>
-      <button data-lang="ta">தமிழ்</button>
-      <button data-lang="hi">हिन्दी</button>
+        <section class="view" id="view-investigations" data-view="investigations" hidden>
+          <div class="page-heading"><div><p class="eyebrow">MATCH REVIEW</p><h1>Possible matches</h1><p class="lede">These are leads to check, not proof that a payment failed. Compare the dates, amounts, and other evidence.</p></div><button class="button button-secondary" data-go="transactions">Back to parsed rows</button></div>
+          <div id="investigation-list" class="case-list"></div>
+          <div id="investigation-empty" class="surface empty-state"><span class="empty-icon" aria-hidden="true">◎</span><h2>No candidate relationships yet</h2><p>Import a statement to look for possible reversal evidence.</p><button class="button button-primary" data-go="statements">Review a statement</button></div>
+        </section>
+
+        <section class="view" id="view-cases" data-view="cases" hidden>
+          <div class="page-heading"><div><p class="eyebrow">STEP 3 OF 3</p><h1>Review possible matches</h1><p class="lede">Open a case to record what you verified. A possible match alone never proves a failed payment.</p></div><button class="button button-secondary" data-go="transactions">Back to parsed rows</button></div>
+          <details class="surface manual-case-panel"><summary>Add a failed payment manually</summary><p class="fine-print">Use this only when you have checked the payment outcome. The amount and date are assessed by the backend rules engine.</p><form id="manual-case" class="mapping-grid"><label>Transaction date<input type="date" name="transaction_date" required></label><label>Amount (₹)<input type="number" name="amount" min="0.01" step="0.01" required></label><label>Reference number, if needed for a draft<input name="reference" maxlength="30" autocomplete="off"></label><label>Payment type<select name="type" required><option value="">Choose a type</option><option value="upi_p2p">UPI transfer</option><option value="upi_merchant">UPI merchant</option><option value="imps">IMPS</option><option value="atm">ATM</option><option value="card">Card</option></select></label><label>Verified incident<select name="incident" required><option value="">Choose what happened</option><option value="upi_transfer_beneficiary_not_credited">UPI transfer: beneficiary not credited</option><option value="upi_merchant_confirmation_missing">UPI merchant: confirmation missing</option><option value="imps_beneficiary_not_credited">IMPS: beneficiary not credited</option><option value="atm_cash_not_dispensed">ATM: cash not dispensed</option><option value="card_to_card_beneficiary_not_credited">Card transfer: beneficiary not credited</option><option value="pos_confirmation_missing">Card at shop: confirmation missing</option></select></label><label class="check-row"><input type="checkbox" name="domestic_transaction" required> Both transaction sides were in India</label><div><button class="button button-primary">Add verified case</button></div></form></details>
+          <div class="case-filters" role="group" aria-label="Filter cases"><button class="filter-pill active" data-case-filter="all">All cases</button><button class="filter-pill" data-case-filter="attention">Needs attention</button><button class="filter-pill" data-case-filter="estimate">Estimate available</button></div>
+          <div id="cases-list" class="case-list"></div>
+          <div id="cases-empty" class="surface empty-state"><span class="empty-icon" aria-hidden="true">▣</span><h2>No cases yet</h2><p>Import a statement to find transactions that may need investigation.</p><button class="button button-primary" data-go="statements">Review a statement</button></div>
+        </section>
+
+        <section class="view" id="view-documents" data-view="documents" hidden>
+          <div class="page-heading"><div><p class="eyebrow">DOCUMENT WORKSPACE</p><h1>Prepare your documents</h1><p class="lede">Generate a draft from a reviewed case, inspect it, then decide what to do yourself.</p></div></div>
+          <div class="document-layout"><section class="surface document-controls"><h2>Choose a case</h2><label>Case<select id="document-case"><option value="">Select a case</option></select></label><h2 class="document-action-title">Create a document</h2>
+              <button class="document-action" data-document-kind="bank"><span class="doc-icon">↗</span><span><strong>Bank complaint</strong><small>Available when the backend assessment supports a complaint draft.</small></span><span aria-hidden="true">›</span></button>
+              <button class="document-action" data-document-kind="ombudsman"><span class="doc-icon">↗</span><span><strong>Ombudsman draft</strong><small>Available only when timing requirements are met.</small></span><span aria-hidden="true">›</span></button>
+              <button class="document-action" data-document-kind="evidence"><span class="doc-icon">▧</span><span><strong>Evidence sheet</strong><small>Summarizes case details and evidence.</small></span><span aria-hidden="true">›</span></button>
+              <button class="document-action" data-document-kind="reminder"><span class="doc-icon">◷</span><span><strong>Calendar reminder</strong><small>Download a follow-up reminder file.</small></span><span aria-hidden="true">›</span></button>
+              <p class="fine-print">PaisaWapas prepares drafts. It never submits a complaint on your behalf. Generated documents are not retained by the server.</p>
+            </section><section class="surface document-preview"><div class="section-heading"><div><p class="eyebrow">PREVIEW</p><h2>Review before export</h2></div></div><div id="document-preview-empty" class="empty-state compact"><span class="empty-icon">▧</span><p>Choose a case and document type to preview a draft.</p></div><div id="document-preview-content" hidden><textarea id="document-editor" aria-label="Document draft preview" rows="22"></textarea><div class="row-actions"><button class="button button-secondary" id="document-copy">Copy text</button><button class="button button-secondary" id="document-download">Download text</button><button class="button button-primary" id="document-print">Print</button></div><p class="fine-print">Review every detail. This draft has not been sent.</p></div></section></div>
+        </section>
+
+        <section class="view" id="view-privacy" data-view="privacy" hidden>
+          <div class="page-heading"><div><p class="eyebrow">CONTROL YOUR INFORMATION</p><h1>Privacy and settings</h1><p class="lede">See where information is handled and clear browser-saved cases.</p></div></div>
+          <section class="surface privacy-status"><span class="privacy-illustration" aria-hidden="true">◈</span><div><h2>Your workspace data</h2><p id="storage-status">Checking browser storage…</p><p class="fine-print">No account or identity profile is used by this application.</p></div></section>
+          <div class="settings-grid"><section class="surface"><p class="eyebrow">STATEMENT HANDLING</p><h2>Uploaded files</h2><p>Statements are sent to the server hosting this app for parsing. The app does not intentionally retain uploaded files. Hosting and network administrators may have their own infrastructure logs or backups.</p></section><section class="surface"><p class="eyebrow">BROWSER STORAGE</p><h2>Saved cases</h2><p>Cases can contain amounts, dates, redacted descriptions, and a reference number you type for a complaint draft. They are saved in this browser's local storage, which is not encrypted. Anyone with access to this browser profile may be able to see them.</p><button class="button button-danger" id="clear">Delete saved cases</button></section><section class="surface"><p class="eyebrow">OPTIONAL PLANNER</p><h2>AI action planner</h2><p id="ai-status">Checking server configuration…</p><p class="fine-print">When enabled, the planner receives case ID, payment type, assessment state, late days and complaint timing flags. It does not receive narration, references or amounts.</p><label class="check-row planner-toggle"><input type="checkbox" id="planner-consent" disabled> Allow optional planner requests</label></section><section class="surface"><p class="eyebrow">APPEARANCE</p><h2>Display</h2><p>Choose a theme for this browser.</p><button class="button button-secondary" id="theme-setting">Switch to dark theme</button></section></div>
+          <div class="callout warning-callout privacy-caution"><strong>Privacy limitation</strong><p>Descriptions and transaction details can be sensitive. Use PaisaWapas only on a server you trust, and delete browser-saved cases when finished.</p></div>
+        </section>
+
+        <section class="view" id="view-help" data-view="help" hidden>
+          <div class="page-heading"><div><p class="eyebrow">HELP CENTRE</p><h1>How PaisaWapas works</h1><p class="lede">A guided review tool for your own bank statement.</p></div></div>
+          <div class="help-grid"><section class="surface"><span class="help-step">01</span><h2>Import a statement</h2><p>Choose a CSV or XLSX file. Confirm the source column that represents the transaction date; a value date is never substituted for it.</p></section><section class="surface"><span class="help-step">02</span><h2>Review possible matches</h2><p>References, amount, dates, payment rail and narration may help identify a relationship. A match does not prove the payment failed.</p></section><section class="surface"><span class="help-step">03</span><h2>Confirm what happened</h2><p>Choose an outcome and incident only when supported by your own records. The backend rules engine provides any preliminary estimate.</p></section><section class="surface"><span class="help-step">04</span><h2>Prepare, then send yourself</h2><p>Inspect complaint and evidence drafts carefully. PaisaWapas does not submit complaints to a bank or the Ombudsman.</p></section></div>
+        </section>
+
+        <footer class="app-footer"><span>PaisaWapas is a decision-support tool, not legal advice.</span><a href="#privacy" data-route="privacy">Privacy and data controls</a></footer>
+      </main>
     </div>
-    <textarea id="draft-text" rows="16"></textarea>
-    <div class="row">
-      <button class="btn primary" id="copy">Copy</button>
-      <a class="btn" id="mail">Open in email</a>
-      <button class="btn" id="close">Close</button>
-    </div>
-  </dialog>
+  </div>
 
+  <dialog id="transaction-dialog" class="detail-dialog" aria-labelledby="transaction-dialog-title"><div class="dialog-heading"><div><p class="eyebrow">TRANSACTION DETAILS</p><h2 id="transaction-dialog-title">Statement row</h2></div><button class="icon-button" data-close-dialog="transaction-dialog" aria-label="Close transaction details">×</button></div><div id="transaction-detail"></div></dialog>
+  <dialog id="draft" class="draft-dialog" aria-labelledby="draft-title"><div class="dialog-heading"><div><p class="eyebrow">DOCUMENT PREVIEW</p><h2 id="draft-title">Review your draft</h2></div><button class="icon-button" id="close" aria-label="Close document preview">×</button></div><div class="tabs" id="languages" aria-label="Draft language"><button data-lang="en">English</button><button data-lang="ta">தமிழ்</button><button data-lang="hi">हिन्दी</button></div><textarea id="draft-text" rows="18" aria-label="Draft content"></textarea><div class="row-actions"><button class="button button-secondary" id="copy">Copy</button><button class="button button-primary" id="mail">Open in email</button></div><p class="fine-print">Draft only. Review and send it yourself.</p></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <script src="app.js"></script>
 </body>
 </html>

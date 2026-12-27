@@ -10,6 +10,8 @@ from pydantic import BaseModel, Field
 from starlette.formparsers import MultiPartParser
 
 from . import agent, drafts, matcher, rules, statement
+from .classifier import classify
+from .privacy import redact_reference_text
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 2_000_000
@@ -37,6 +39,9 @@ class Case(BaseModel):
     reversal_value_date_source: str | None = Field(None, max_length=100)
     transaction_date_mapping_confidence: str = Field("missing", max_length=60)
     transaction_date_verified: bool = False
+    outcome_status: Literal["unknown", "successful", "failed", "pending"] = "unknown"
+    outcome_evidence_type: Literal["none", "bank_response", "payment_app_record",
+                                   "other_documented_evidence"] = "none"
     reversal_date_verified: bool = False
     debit_narration: str = Field("", max_length=200)
     reversal_date: date | None = None
@@ -58,6 +63,8 @@ class Case(BaseModel):
     candidate_credit_ids: list[int] = Field(default_factory=list, max_length=10)
     manual_verification_required: bool = True
     match_verified: bool = False
+    match_review_decision: Literal["unreviewed", "confirmed", "rejected",
+                                   "partial_reversal", "needs_review"] = "unreviewed"
     reversal_amount: float | None = Field(None, ge=0)
     reversal_complete: bool = True
     type: Literal["upi_p2p", "upi_merchant", "imps", "atm", "card"] | None = None
@@ -96,6 +103,7 @@ def audit_bytes(filename, data, mapping=None):
     try:
         transactions, skipped = statement.parse(filename, data, mapping)
         if filename.lower().endswith(".json"):
+            column_headers = []
             confirmed = bool(mapping and (mapping.get("transaction_date")
                                           or mapping.get("transaction_date_confirmed") == "true"))
             date_info = {"transaction_date": {"source_header": "transaction_date or date key",
@@ -104,10 +112,27 @@ def audit_bytes(filename, data, mapping=None):
                                                 "verified": confirmed},
                          "value_date": {"source_header": "value_date", "confidence": "json_key",
                                         "verified": True}, "requires_user_confirmation": not confirmed}
+            payload = json.loads(data.decode("utf-8-sig"))
+            source_records = payload.get("transactions") if isinstance(payload, dict) else payload
+            source_records = source_records if isinstance(source_records, list) else []
+            accepted_rows = {int(txn["row"]) for txn in transactions}
+            diagnostics = {
+                "source_nonempty_rows": len(source_records),
+                "accepted_rows": len(transactions),
+                "unparsed_rows": [{"row": index, "reasons": ["not_parsed_or_unsupported_record"]}
+                                  for index in range(1, len(source_records) + 1)
+                                  if index not in accepted_rows],
+                "blank_rows": [], "accepted_rows_with_issues": [],
+                "duplicate_groups": [], "balance_discrepancy_rows": [],
+                "coverage_note": "These checks do not prove that every source transaction was recognized. Compare source rows independently.",
+            }
         else:
             source_rows = statement.read_rows(filename, data)
             header_at, columns = statement.find_columns(source_rows, mapping)
+            column_headers = [str(value or "") for value in source_rows[header_at]]
             date_info = statement.date_mapping(source_rows, header_at, columns, mapping)
+            diagnostics = statement.review_diagnostics(source_rows, header_at, columns,
+                                                       transactions, mapping)
     except statement.RowLimitError as error:
         raise HTTPException(413, str(error))
     except statement.WorkbookLimitError as error:
@@ -118,9 +143,35 @@ def audit_bytes(filename, data, mapping=None):
         raise HTTPException(400, "Could not read this file. Use a CSV or XLSX statement.")
     processing = statement.processing_report(transactions, skipped)
     cases = matcher.find_cases(transactions)
+    preview = []
+    for txn in transactions:
+        refs = matcher.extract_reference_infos(txn)
+        payment_type, payment_confidence = classify(txn.get("narration", ""))
+        preview.append({
+            "row": txn.get("row"),
+            "transaction_date": txn.get("transaction_date") or txn.get("date"),
+            "value_date": txn.get("value_date"),
+            "transaction_date_source": txn.get("transaction_date_source"),
+            "value_date_source": txn.get("value_date_source"),
+            "transaction_date_mapping_confidence": txn.get("transaction_date_mapping_confidence", "missing"),
+            "transaction_date_verified": txn.get("transaction_date_verified", False),
+            "description": redact_reference_text(
+                txn.get("narration", ""), [ref["token"] for ref in refs]),
+            "debit": txn.get("debit", 0),
+            "credit": txn.get("credit", 0),
+            "balance": txn.get("balance"),
+            "payment_type": payment_type,
+            "payment_confidence": payment_confidence,
+            "reference_status": "reference identified" if refs else "not identified",
+            "reference_categories": sorted({ref["namespace"] for ref in refs}),
+            "direction": "debit" if txn.get("debit", 0) else "credit" if txn.get("credit", 0) else "other",
+        })
     return {**assessed(cases),
+            "transactions": preview,
+            "column_headers": column_headers,
             "transactions_read": len(transactions), "rows_skipped": skipped,
             "processing_report": processing,
+            "review_diagnostics": diagnostics,
             "matching_report": matcher.find_cases.last_audit,
             "date_mapping": date_info}
 

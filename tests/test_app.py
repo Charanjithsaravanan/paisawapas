@@ -11,6 +11,7 @@ import pytest
 
 from app import agent, classifier, matcher, rules, statement
 from app.main import app, audit_bytes
+from app.privacy import redact_reference_text
 from sync_asgi_client import SyncASGIClient
 
 client = SyncASGIClient(app)
@@ -104,6 +105,9 @@ def test_classifier_on_the_sample():
 def test_sample_statement_end_to_end():
     data = client.get("/api/sample").json()
     assert len(data["cases"]) == 5 and data["totals"]["owed"] == 0
+    assert data["transactions_read"] == len(data["transactions"])
+    assert {"transaction_date", "value_date", "description", "debit", "credit",
+            "reference_status", "reference_categories"} <= set(data["transactions"][0])
     assert sum(c["state"] == "confirm" for c in data["cases"]) == 5
     for c in data["cases"]:
         c["confirmed_failed"] = "AMAZON" not in c["debit_narration"]  # a returned order
@@ -111,6 +115,44 @@ def test_sample_statement_end_to_end():
         c["domestic_transaction"] = True
     result = client.post("/api/assess", json={"cases": data["cases"]}).json()
     assert result["totals"]["owed"] >= 0  # sample narration alone cannot prove an incident
+
+
+def test_statement_transaction_preview_redacts_raw_reference():
+    raw_reference = "HDFC-2026-AB123"
+    raw = ("Transaction Date,Description,Debit,Credit,Reference\n"
+           f"2026-03-04,UPI transfer UTR: {raw_reference},100,,{raw_reference}\n").encode()
+    response = client.post("/api/audit", files={"file": ("preview.csv", raw)})
+    assert response.status_code == 200
+    preview = response.json()["transactions"][0]
+    assert preview["transaction_date"] == "2026-03-04"
+    assert preview["reference_status"] == "reference identified"
+    assert raw_reference not in json.dumps(preview)
+    assert "123456" not in redact_reference_text("UPI payment RRN: 123456")
+
+
+def test_user_outcome_and_evidence_source_round_trip_without_changing_rule_gate():
+    body = {"cases": [{"id": "outcome-1", "amount": 500, "transaction_date": "2026-12-01",
+                       "transaction_date_verified": True, "confirmed_failed": None,
+                       "outcome_status": "pending", "outcome_evidence_type": "payment_app_record"}]}
+    response = client.post("/api/assess", json=body)
+    assert response.status_code == 200
+    result = response.json()["cases"][0]
+    assert result["outcome_status"] == "pending"
+    assert result["outcome_evidence_type"] == "payment_app_record"
+    assert result["state"] == "confirm"
+
+
+def test_rejected_or_partial_match_review_cannot_create_a_compensation_estimate():
+    base = {"id": "review-1", "amount": 500, "transaction_date": "2026-12-01",
+            "transaction_date_verified": True, "confirmed_failed": True,
+            "incident": "upi_transfer_beneficiary_not_credited", "domestic_transaction": True,
+            "reversal_date": "2026-12-05", "reversal_date_verified": True,
+            "reversal_amount": 200, "reversal_complete": True,
+            "match_status": "confirmed_match", "match_verified": True}
+    rejected = client.post("/api/assess", json={"cases": [{**base, "match_review_decision": "rejected"}]}).json()["cases"][0]
+    partial = client.post("/api/assess", json={"cases": [{**base, "match_review_decision": "partial_reversal"}]}).json()["cases"][0]
+    assert rejected["state"] == partial["state"] == "manual_review"
+    assert rejected["owed"] == partial["owed"] == 0
 
 
 def test_suggested_match_without_reference():
@@ -467,6 +509,38 @@ def test_statement_parser_preserves_reference_column_namespace():
     assert skipped == 0
     assert rows[0]["reference_namespace"] == "UPI"
     assert rows[0]["reference_source_header"] == "UPI Reference"
+
+
+def test_upload_review_diagnostics_show_row_numbers_without_source_values():
+    raw = ("Date,Value Date,Description,Debit,Credit,Balance\n"
+           "2026-03-01,2026-03-01,PRIVATE DESCRIPTION,100,,900\n"
+           "2026-03-02,2026-03-02,,50,,850\n"
+           "2026-03-01,2026-03-01,PRIVATE DESCRIPTION,100,,740\n"
+           "not-a-date,,unparsed source,25,,715\n\n").encode()
+    rows = statement.read_rows("review.csv", raw)
+    header_at, columns = statement.find_columns(rows)
+    transactions, skipped = statement.parse("review.csv", raw)
+    report = statement.review_diagnostics(rows, header_at, columns, transactions)
+    assert skipped == 1
+    assert report["accepted_rows"] == 3
+    assert report["unparsed_rows"] == [{"row": 5, "reasons": ["date_missing_or_unparsed"]}]
+    assert report["blank_rows"] == [6]
+    assert report["accepted_rows_with_issues"] == [
+        {"row": 3, "issues": ["description_missing"]}]
+    assert report["duplicate_groups"] == [[2, 4]]
+    assert report["balance_discrepancy_rows"] == [4]
+    assert "PRIVATE DESCRIPTION" not in repr(report)
+
+
+def test_statement_parser_accepts_explicit_column_index_mappings():
+    raw = ("Date,Details,Withdrawn,Deposited,Txn Ref\n"
+           "2026-03-04,UPI payment,100,,HDFC-2026-AB123\n").encode()
+    result = client.post("/api/audit", files={"file": ("mapped.csv", raw)}, data={
+        "mapping": json.dumps({"transaction_date_index": "0", "narration_index": "1",
+                               "debit_index": "2", "credit_index": "3", "reference_index": "4",
+                               "transaction_date_confirmed": "true"})})
+    assert result.status_code == 200
+    assert result.json()["transactions"][0]["debit"] == 100
 
 
 def test_duplicate_date_headers_can_be_selected_by_column_index():
